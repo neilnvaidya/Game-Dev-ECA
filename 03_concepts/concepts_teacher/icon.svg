@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="20" fill="#161a2b"/>
+  <rect x="18" y="26" width="92" height="76" rx="8" fill="#242a44"/>
+  <text x="30" y="60" font-family="Menlo, monospace" font-size="22" fill="#7dc4ff">var</text>
+  <text x="30" y="88" font-family="Menlo, monospace" font-size="22" fill="#ffd166">x := 3</text>
+</svg>

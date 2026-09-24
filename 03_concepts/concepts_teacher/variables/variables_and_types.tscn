@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://by854qe0w8yv"]
+
+[ext_resource type="Script" uid="uid://dhkldljhyl8lc" path="res://variables/variables_and_types.gd" id="1_script"]
+
+[sub_resource type="SystemFont" id="Font_mono"]
+font_names = PackedStringArray("Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace")
+
+[node name="VariablesAndTypes" type="Node2D" unique_id=1765814486]
+script = ExtResource("1_script")
+
+[node name="Arena" type="ColorRect" parent="." unique_id=1739902475]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 824.0
+offset_bottom = 624.0
+color = Color(0.04, 0.045, 0.07, 1)
+
+[node name="Panel" type="CanvasLayer" parent="." unique_id=336930403]
+
+[node name="Column" type="VBoxContainer" parent="Panel" unique_id=1367945722]
+offset_left = 848.0
+offset_top = 24.0
+offset_right = 1136.0
+offset_bottom = 624.0
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Panel/Column" unique_id=969606329]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 16
+text = "name
+  value   type"
+
+[node name="Variables" type="VBoxContainer" parent="Panel/Column" unique_id=1961063143]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Var1" type="Label" parent="Panel/Column/Variables" unique_id=1660114375]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 18
+
+[node name="Var2" type="Label" parent="Panel/Column/Variables" unique_id=523799511]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 18
+
+[node name="Var3" type="Label" parent="Panel/Column/Variables" unique_id=2074172534]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 18
+
+[node name="Var4" type="Label" parent="Panel/Column/Variables" unique_id=494554935]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 18
+
+[node name="Var5" type="Label" parent="Panel/Column/Variables" unique_id=851763343]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 18
+
+[node name="Var6" type="Label" parent="Panel/Column/Variables" unique_id=1844674945]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 18
+
+[node name="Var7" type="Label" parent="Panel/Column/Variables"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 18
+
+[node name="Spacer" type="Control" parent="Panel/Column" unique_id=1421994998]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Greeting" type="Label" parent="Panel/Column" unique_id=300804995]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 22
+text = "Hello!"
+
+[node name="Hint" type="Label" parent="Panel" unique_id=1312119056]
+offset_left = 848.0
+offset_top = 600.0
+offset_right = 1136.0
+offset_bottom = 630.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+theme_override_font_sizes/font_size = 16
+text = "ESC  back to the menu"

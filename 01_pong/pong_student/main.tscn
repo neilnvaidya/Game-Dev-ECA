@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://by18naogg77jt"]
+
+[ext_resource type="Script" uid="uid://bcnj0hgprj6nc" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://j0rw87663jra" path="res://player_1.gd" id="2_p1"]
+[ext_resource type="Script" uid="uid://cj1j57jwa5l63" path="res://player_2.gd" id="3_p2"]
+[ext_resource type="Script" uid="uid://dt7aipfj3dbvy" path="res://ball.gd" id="4_ball"]
+[ext_resource type="AudioStream" uid="uid://ctdqddrowltr" path="res://sounds/hit.wav" id="5_hit"]
+[ext_resource type="AudioStream" uid="uid://ckdkbey3sm63w" path="res://sounds/wall.wav" id="6_wall"]
+[ext_resource type="AudioStream" uid="uid://d1u7whjfgap7k" path="res://sounds/score.wav" id="7_score"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_paddle"]
+size = Vector2(24, 110)
+
+[sub_resource type="RectangleShape2D" id="Shape_ball"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_goal"]
+size = Vector2(40, 800)
+
+[node name="Main" type="Node2D" unique_id=792685924]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1665145758]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.058, 0.066, 0.098, 1)
+
+[node name="CenterLine" type="ColorRect" parent="." unique_id=1028419637]
+offset_left = 575.0
+offset_right = 577.0
+offset_bottom = 648.0
+color = Color(1, 1, 1, 0.13)
+
+[node name="TopBar" type="ColorRect" parent="." unique_id=237261252]
+offset_right = 1152.0
+offset_bottom = 8.0
+color = Color(1, 1, 1, 0.45)
+
+[node name="BottomBar" type="ColorRect" parent="." unique_id=2144645889]
+offset_top = 640.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(1, 1, 1, 0.45)
+
+[node name="WallTop" type="StaticBody2D" parent="." unique_id=716414983]
+position = Vector2(576, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop" unique_id=35174441]
+shape = SubResource("Shape_wall")
+
+[node name="WallBottom" type="StaticBody2D" parent="." unique_id=609019049]
+position = Vector2(576, 650)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom" unique_id=1902511643]
+shape = SubResource("Shape_wall")
+
+[node name="Player1" type="CharacterBody2D" parent="." unique_id=1580196845 groups=["paddles"]]
+position = Vector2(60, 324)
+collision_layer = 2
+script = ExtResource("2_p1")
+
+[node name="ColorRect" type="ColorRect" parent="Player1" unique_id=65900817]
+offset_left = -12.0
+offset_top = -55.0
+offset_right = 12.0
+offset_bottom = 55.0
+color = Color(0.4, 0.78, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1" unique_id=1289008166]
+shape = SubResource("Shape_paddle")
+
+[node name="Player2" type="CharacterBody2D" parent="." unique_id=1720785198 groups=["paddles"]]
+position = Vector2(1092, 324)
+collision_layer = 2
+script = ExtResource("3_p2")
+
+[node name="ColorRect" type="ColorRect" parent="Player2" unique_id=1488962146]
+offset_left = -12.0
+offset_top = -55.0
+offset_right = 12.0
+offset_bottom = 55.0
+color = Color(1, 0.702, 0.278, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=1549936226]
+shape = SubResource("Shape_paddle")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=1920166217]
+position = Vector2(576, 324)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("4_ball")
+
+[node name="ColorRect" type="ColorRect" parent="Ball" unique_id=780450972]
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1862354263]
+shape = SubResource("Shape_ball")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="Ball" unique_id=1504833548]
+stream = ExtResource("5_hit")
+
+[node name="WallSound" type="AudioStreamPlayer" parent="Ball" unique_id=320045033]
+stream = ExtResource("6_wall")
+
+[node name="GoalLeft" type="Area2D" parent="." unique_id=1702517123]
+position = Vector2(-60, 324)
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalLeft" unique_id=1955283561]
+shape = SubResource("Shape_goal")
+
+[node name="GoalRight" type="Area2D" parent="." unique_id=254168971]
+position = Vector2(1212, 324)
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalRight" unique_id=1460293016]
+shape = SubResource("Shape_goal")
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=1246207125]
+stream = ExtResource("7_score")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=907391925]
+
+[node name="Score1" type="Label" parent="UI" unique_id=438795025]
+offset_left = 276.0
+offset_top = 24.0
+offset_right = 546.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(0.4, 0.78, 1, 1)
+theme_override_font_sizes/font_size = 88
+text = "0"
+horizontal_alignment = 2
+
+[node name="Keys1" type="Label" parent="UI" unique_id=1125626663]
+offset_left = 276.0
+offset_top = 146.0
+offset_right = 546.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+theme_override_font_sizes/font_size = 20
+text = "W / S"
+horizontal_alignment = 2
+
+[node name="Score2" type="Label" parent="UI" unique_id=1973559387]
+offset_left = 606.0
+offset_top = 24.0
+offset_right = 876.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 88
+text = "0"
+
+[node name="Keys2" type="Label" parent="UI" unique_id=841498617]
+offset_left = 606.0
+offset_top = 146.0
+offset_right = 876.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+theme_override_font_sizes/font_size = 20
+text = "O / L"
+
+[node name="Message" type="Label" parent="UI" unique_id=1106065178]
+offset_top = 360.0
+offset_right = 1152.0
+offset_bottom = 500.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1145034114]
+position = Vector2(576, 324)
+
+[connection signal="body_entered" from="GoalLeft" to="." method="_on_goal_left_body_entered"]
+[connection signal="body_entered" from="GoalRight" to="." method="_on_goal_right_body_entered"]

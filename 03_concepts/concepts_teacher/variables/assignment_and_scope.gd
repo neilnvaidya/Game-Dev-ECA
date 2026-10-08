@@ -1,38 +1,25 @@
 extends Node2D
 
-# ============================================
-#  ASSIGNMENT AND SCOPE
-#  Nothing to edit. Press a key, watch a value.
-#  Before you press, say what the value will be.
-# ============================================
-
-# Three MEMBER variables. They live at the top of the
-# script, so they remember their value between key presses.
-var score: int = 0
-var player_name: String = "Neil"
-var alive: bool = true
+var score = 0
+var player_name = "Neil"
+var alive = true
 
 
-# A LOCAL variable lives inside a function.
-# It is made new every time the function runs,
-# so this prints 1 every single time.
 func count_locally():
 	var count = 0
 	count += 1
 	print(count)
-	show_output(str(count))     # (just puts the same thing on screen)
+	show_output(str(count))
 
 
-# --------------------------------------------
-#  Everything below makes the demo work.
-# --------------------------------------------
+# ---------- everything below makes the demo work ----------
 
-const HISTORY_LENGTH := 8
-const BIG_FONT := 64
-const SMALL_FONT := 18
+const HISTORY_LENGTH = 8
+const BIG_FONT = 64
+const SMALL_FONT = 18
 
-var history: Array[String] = []
-var last_output := ""
+var history = []
+var last_output = ""
 
 
 func _ready():
@@ -43,7 +30,7 @@ func _ready():
 	$UI/Strip/Output.text = ""
 
 
-func _unhandled_input(event: InputEvent):
+func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://menu.tscn")
 		return
@@ -81,14 +68,14 @@ func _unhandled_input(event: InputEvent):
 
 
 # Runs one statement, then shows what changed.
-func run_statement(text: String, statement: Callable):
-	var before := snapshot()
+func run_statement(text, statement):
+	var before = snapshot()
 	last_output = ""
 	statement.call()
-	var after := snapshot()
+	var after = snapshot()
 
 	$UI/Strip/Statement.text = text
-	var effect := ""
+	var effect = ""
 	for variable_name in before.keys():
 		if before[variable_name] != after[variable_name]:
 			effect = before[variable_name] + "  ->  " + after[variable_name]
@@ -103,7 +90,7 @@ func run_statement(text: String, statement: Callable):
 	add_history(text, effect)
 
 
-func snapshot() -> Dictionary:
+func snapshot():
 	return {
 		"score": show_value(score),
 		"player_name": show_value(player_name),
@@ -111,7 +98,7 @@ func snapshot() -> Dictionary:
 	}
 
 
-func show_output(text: String):
+func show_output(text):
 	last_output = text
 
 
@@ -122,18 +109,18 @@ func refresh_panels():
 
 
 # Puts text in a label, shrinking the font until the whole value fits.
-func fit_text(label: Label, text: String):
+func fit_text(label, text):
 	label.text = text
-	var font := label.get_theme_font("font")
-	var font_size := BIG_FONT
+	var font = label.get_theme_font("font")
+	var font_size = BIG_FONT
 	while font_size > SMALL_FONT and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > label.size.x - 8:
 		font_size -= 2
 	label.add_theme_font_size_override("font_size", font_size)
 
 
 # Grow the value that just changed, then shrink back over 0.2 s.
-func pulse(variable_name: String):
-	var label: Label
+func pulse(variable_name):
+	var label
 	match variable_name:
 		"score":
 			label = $UI/ScorePanel/Value
@@ -145,18 +132,18 @@ func pulse(variable_name: String):
 	create_tween().tween_property(label, "scale", Vector2.ONE, 0.2)
 
 
-func add_history(text: String, effect: String):
+func add_history(text, effect):
 	history.append(text + "\n    " + effect)
 	while history.size() > HISTORY_LENGTH:
 		history.pop_front()
-	var rows := $UI/History/Rows
+	var rows = $UI/History/Rows
 	for i in range(HISTORY_LENGTH):
-		var row: Label = rows.get_child(i)
+		var row = rows.get_child(i)
 		row.text = history[i] if i < history.size() else ""
 
 
 # Strings get quotes, so you can see "10" is not 10.
-func show_value(value) -> String:
+func show_value(value):
 	if value is String:
 		return '"' + value + '"'
 	return str(value)

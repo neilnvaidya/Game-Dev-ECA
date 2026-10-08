@@ -1,25 +1,16 @@
 extends Node2D
 
-# ============================================
-#  LOOPS AND ARRAYS
-#  A loop repeats. An array is a list.
-#  Change the three values, press F5.
-#  Then press the keys on screen.
-# ============================================
-
-var how_many := 5                          # int
-var names := ["Amy", "Ben", "Cho"]         # Array
-var gap := 60                              # int  (space between the boxes)
+var how_many = 5
+var names = ["Amy", "Ben", "Cho"]
+var gap = 60
 
 
-# --------------------------------------------
-#  Everything below makes the demo work.
-# --------------------------------------------
+# ---------- everything below makes the demo work ----------
 
-const BOX := 60
+const BOX = 60
 
-var boxes: Array[Node] = []
-var name_labels: Array[Node] = []
+var boxes = []
+var name_labels = []
 
 
 func _ready():
@@ -28,7 +19,7 @@ func _ready():
 	$UI/Strip/Output.text = ""
 
 
-func _unhandled_input(event: InputEvent):
+func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://menu.tscn")
 		return
@@ -63,7 +54,7 @@ func _unhandled_input(event: InputEvent):
 			ran("how_many += 1", "how_many is now " + str(how_many) + " - the loop draws one more")
 
 
-func ran(statement: String, effect: String):
+func ran(statement, effect):
 	$UI/Strip/Statement.text = statement
 	$UI/Strip/Output.text = effect
 	draw_everything()
@@ -83,18 +74,18 @@ func draw_boxes():
 	for box in boxes:
 		box.queue_free()
 	boxes.clear()
-	var x := 40
-	var y := 110
+	var x = 40
+	var y = 110
 	for i in range(how_many):
 		if x + BOX > 1112:            # wrap onto a new row when we run out of room
 			x = 40
 			y += BOX + 16
-		var box := ColorRect.new()
+		var box = ColorRect.new()
 		box.position = Vector2(x, y)
 		box.size = Vector2(BOX, BOX)
 		box.color = Color.from_hsv(float(i) / maxf(how_many, 1.0), 0.55, 0.95)
 		add_child(box)
-		var number := Label.new()
+		var number = Label.new()
 		number.text = str(i)
 		number.size = Vector2(BOX, BOX)
 		number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -111,10 +102,10 @@ func draw_names():
 	for label in name_labels:
 		label.queue_free()
 	name_labels.clear()
-	var y := 372
-	var index := 0
+	var y = 372
+	var index = 0
 	for name in names:
-		var label := Label.new()
+		var label = Label.new()
 		label.text = "names[%d]  =  \"%s\"" % [index, name]
 		label.position = Vector2(40, y)
 		label.add_theme_font_size_override("font_size", 24)
@@ -123,7 +114,7 @@ func draw_names():
 		y += 34
 		index += 1
 	if names.is_empty():
-		var label := Label.new()
+		var label = Label.new()
 		label.text = "(the list is empty)"
 		label.position = Vector2(40, y)
 		label.add_theme_font_size_override("font_size", 24)

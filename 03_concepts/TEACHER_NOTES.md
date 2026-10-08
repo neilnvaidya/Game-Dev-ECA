@@ -13,7 +13,7 @@ the card, five minutes, you circulate). Say which part you are in.
 | Scene | Idea | Used in | Minutes | Students follow on their machines? |
 |---|---|---|---|---|
 | First Steps | open a script, change a number, run, read the red text | session 2 | 30 | yes — this is the whole point |
-| Variables & Types | a variable has a name, a value and a type | session 3 | 10 | yes — they change the six values |
+| Variables & Types | a variable has a name and a value | session 3 | 10 | yes — they change the six values |
 | Assignment & Scope | `=` replaces, `+=` updates; a local variable forgets | session 3 | 15 | no — predict-then-press on the projector |
 | Functions (the robot) | define, call, parameters, return values, loops | sessions 4, 5, 6, 7 | 25 / 20 / 15 / 5 | yes — a puzzle race |
 | Return Values | a function hands an answer back | session 6 | 15 | yes — make the table go green |
@@ -105,20 +105,23 @@ one, and Pong's paddle is eight lines they can now read.
 things (the seventh, `gravity`, is the stretch item below). The panel on the right shows each one's name, value and type, live.
 
 ```gdscript
-var ball_speed := 500.0            # float
-var number_of_balls := 3           # int
-var ball_size := 1.0               # float
-var ball_colour := Color.RED       # Color
-var player_name := "Neil"          # String
-var bouncy := true                 # bool
-var gravity := 0.0                 # float  (try 300.0)
+var ball_speed = 500.0
+var number_of_balls = 3
+var ball_size = 1.0
+var ball_colour = Color.RED
+var player_name = "Neil"
+var bouncy = true
+var gravity = 0.0
 ```
+
+No type annotations anywhere in student code this term (`=`, not `:=`; no `: int`, no
+`-> int`). A variable is a name and a value. Types come later, when they are useful.
 
 ### Running order
 
-1. Run it. Three red squares. Read the panel: *"name, value, type. A type is what kind of
-   thing it is. `300.0` is a float — a number with a point. `3` is an int — a whole
-   number. `"Neil"` is a String — text, in quotes. `true` is a bool — yes or no."*
+1. Run it. Three red squares. Read the panel: *"a name, and the value inside it. Change
+   the value, the game changes."* The panel also shows each value's kind (float, int,
+   String, bool) — point at `"Neil"` in quotes being text, and leave the rest.
 2. Change one value at a time, F5 each time, students do the same:
    `number_of_balls` → 30 → 300. `ball_speed` → 3000.0. `bouncy` → false (they wrap
    instead of bounce). `ball_colour` → `Color.GREEN`. `player_name` → their own name.
@@ -134,30 +137,25 @@ them and do the break-it moments together.
 
 | Edit | What Godot says (Godot 4.7.2) | Say |
 |---|---|---|
-| `var ball_speed := "fast"` | `Parse Error: Invalid operands "Vector2" and "String" for "*" operator.` at line 61 | *"It tried to multiply a direction by a word. A String is not a number, even if it says fast."* |
-| `"Hello, " + player_name + 5` (line 33) | `Parse Error: Invalid operands "String" and "int" for "+" operator.` | *"You can't add a number to text."* Fix: `str(5)`. *"`str` turns a number into text. You will type `str(score)` in every game this term."* |
-| `var number_of_balls := "3"` | `Parse Error: Invalid argument for "make_balls()" function: argument 1 should be "int" but is "String".` at line 32 | *"`"3"` in quotes is text. It looks like a number, it isn't one."* |
-| `var number_of_balls := 2.5` | **No error.** Two balls appear; the panel shows `2.5 float`. | *"Godot quietly chopped off the half. You can't have half a ball. When a whole number is needed, Godot rounds down and says nothing — that silence is why types matter."* |
+These now stop the game while it runs (the editor jumps to the line and shows the error
+in the Debugger panel at the bottom), rather than refusing to start.
 
-Do them in that order: two loud errors, then the quiet one.
+| Edit | What Godot says (Godot 4.7.2) | Say |
+|---|---|---|
+| `var ball_speed = "fast"` | `Invalid operands 'Vector2' and 'String' in operator '*'.` at line 53 | *"It tried to multiply a direction by a word. Text is not a number, even if it says fast."* |
+| `"Hello, " + player_name + 5` (line 25) | `Invalid operands 'String' and 'int' in operator '+'.` | *"You can't add a number to text."* Fix: `str(5)`. *"`str` turns a number into text. You will type `str(score)` in every game this term."* |
+| `var number_of_balls = "3"` | `Trying to assign value of type 'String' to a variable of type 'int'.` at line 43 | *"`"3"` in quotes is text. It looks like a number, it isn't one."* |
+| `var number_of_balls = 2.5` | **No error.** Two balls appear. | *"Godot quietly chopped off the half. You can't have half a ball."* |
+
+Do them in that order: three loud errors, then the quiet one.
 
 Note the line numbers assume the file is unchanged. If you have edited it, the numbers move. **After testing, put the values back** (500.0, 3, 1.0, RED, "Neil", true, 0.0) or the student copy and these notes drift from what is on the projector.
 
 ### Stretch (for the ones who have changed all six in two minutes)
 
-1. **A seventh variable is already there:** `var gravity := 0.0`. Set it to `300.0` and the
-   balls fall; `-300.0` and they float up. With `bouncy` on they bounce on the floor. Ask
-   what type it is and why `300` (no point) would still work here but not in `ball_speed`'s
-   place. *(It would: an int assigned into a float variable is converted. `:=` picks the
-   type from the first value, so `var gravity := 300` would make gravity an **int**, and
-   the panel would say so.)*
-2. **Say the type out loud.** Rewrite one line as `var number_of_balls: int = 3`. Same
-   thing, type written by hand. Then `var number_of_balls: int = "3"` — now the error is at
-   the variable itself, not three calls later: `Cannot assign a value of type String to
-   variable "number_of_balls" with specified type int.` (Try `: int = 2.5` too: **still
-   no error, still 2**. Godot 4.7.2 narrows a float literal into an int variable without a
-   word. Types catch the wrong *kind* of thing, not the lost half.)
-3. **Balls change colour when they bounce.** Below the "don't change" line, in
+1. **A seventh variable is already there:** `var gravity = 0.0`. Set it to `300.0` and the
+   balls fall; `-300.0` and they float up. With `bouncy` on they bounce on the floor.
+2. **Balls change colour when they bounce.** Below the "don't change" line, in
    `bounce_off_edges`, add `ball.color = Color(randf(), randf(), randf())` inside any of the
    four `if`s. Only with `bouncy = true`, of course. First time they edit *our* code.
 
@@ -166,7 +164,7 @@ Note the line numbers assume the file is unchanged. If you have edited it, the n
 | What they see | What happened | Fix |
 |---|---|---|
 | Nothing changes after an edit | Didn't save before F5 (Godot saves on run by default, but a broken script won't) | Ctrl/Cmd + S, then F5 |
-| `Unindent does not match` | Edited inside a function by accident | Only the six lines at the top are for editing |
+| `Unindent does not match` | Edited inside a function by accident | Only the lines at the top are for editing |
 | Panel shows the old name | Edited the `Greeting` label in the scene instead of `player_name` | The code sets it every frame; code wins |
 
 ---
@@ -231,6 +229,32 @@ board laid out as real nodes so students can **see the level in the editor and p
 before they run**. The robot's script is `level_XX_robot.gd`, on the `Robot` node. They
 write inside `run()`, press **F6**, and watch the replay.
 
+A level file is just code, no comments:
+
+```gdscript
+extends Robot
+
+var level = 1
+
+
+func run():
+	forward()
+```
+
+**Where `forward()` comes from.** `extends Robot` means *"this robot can do everything in
+`robot.gd`"*. `functions/robot.gd` is a short file of plain function definitions —
+`func forward(steps = 1):`, `func turn_left():`, `func is_wall_ahead():` and so on. Open
+it on the projector at level 1 (Ctrl/Cmd-click `Robot` in `extends Robot`): *"Someone
+already wrote these functions. You call them. At level 3 you write your own, the same
+way."* That file is the whole robot vocabulary; the engine behind it is
+`robot_engine.gd`, which they never need.
+
+Levels 3 and 6 start with the new idea already in the file, half written — `step_up()`
+defined with its first two lines and called once; `zig(width)` defined with `forward(width)`
+and called once with `zig(2)`. They finish the function and add the other calls. Level 1
+starts with one `forward()`; every other level starts with `pass`. Levels 4 and 12 also
+have `var paint_colour = Color.SKY_BLUE` — a variable they can change.
+
 From the menu, Functions opens a chooser page for projecting a level. In class the
 students open the scene from the FileSystem panel, look at it, click the script icon next
 to `Robot`, and write.
@@ -271,7 +295,7 @@ Fewest lines wins each level. Board: a column per level, names and line counts.
 |---|---|---|---|
 | 1 Sequence | statements run in order | `forward` without brackets | `forward()` ×3 (4 lines with `func run():`) |
 | 2 Turning | sequence plus turns | `turn_right` when they mean left — the robot's nose shows which way it faces | 6 lines |
-| 3 Defining a function | **define once, call three times** | 12 lines of `turn_left() forward() turn_right() forward()` works, but a `step_up()` function is 10. Read the two aloud side by side. | `func step_up():` … then `step_up()` ×3 |
+| 3 Defining a function | **define once, call three times** | The file starts with `step_up()` half written and called once. Run it first: the robot does half a step. Finish the function (`turn_right()`, `forward()`), then call it three times. Ask: how many lines would it be without the function? (12 vs 10.) | `func step_up():` … then `step_up()` ×3 |
 | 4 Painting | a function as a reusable procedure | anything they like; the L is a suggestion | `func letter_l():` with `paint()`, then walk |
 
 *Worth saying at level 3:* *"You just made a new word. That is all a function is. Godot
@@ -285,8 +309,8 @@ Levels 5 and 6 (arguments, parameters) go with Catcher II in session 5; levels 7
 | Level | Idea | Watch for | Solution shape |
 |---|---|---|---|
 | 5 Arguments | passing a value **to** a function | `forward(5)` — *"the 5 is an argument. The function takes it and uses it."* | 4 lines |
-| 6 Parameters | **defining** a function that takes a value | `func zig(width):` — *"`width` is the parameter: the name for whatever comes in."* The three widths are 2, 4, 3 and the walls only allow exactly those. | `zig(2) zig(4) zig(3)` |
-| 7 Return values | a function that **gives back** a value | `say(coins_collected())` fails: `argument 1 should be "String" but is "int"` — *"say wants text. `str()` it. Deliberate."* | `pick_up()` ×4, `say(str(coins_collected()))` |
+| 6 Parameters | **defining** a function that takes a value | `func zig(width):` is already in the file — *"`width` is the parameter: the name for whatever comes in."* The three widths are 2, 4, 3 and the walls only allow exactly those. | `zig(2) zig(4) zig(3)` |
+| 7 Return values | a function that **gives back** a value | `coins_collected()` hands back a number; `say(...)` shows it. Open `robot.gd`: the functions that give something back are the ones with `return` in them. | `pick_up()` ×4, `say(coins_collected())` |
 | 8 Return values in a condition | a `bool` return value inside an `if` | **Show the wrong answer first:** `forward(3)`, `turn_left()`, `forward(2)`. It works half the time. Press SPACE five times. Then `if is_wall_ahead(): turn_left()`. *"The only program that always works is one that asks."* | 5 lines |
 
 ### Bonus levels 11–13 and the golf rules  *(any session, for whoever is ahead)*
@@ -321,7 +345,7 @@ Fifteen coins around a square; the robot ends where it started, on the star. Lev
 | `I can't find func run():` | Deleted or renamed `run` | It must be exactly `func run():` |
 | Robot crashes at once | Facing east at the start, wall in the way | Look at the nose. Turn first |
 | Nothing happens, bar says write your program | `run()` still says `pass`, or code is not indented under it | Tab |
-| `Nonexistent function 'foward'` | Spelling | Read the red text: it quotes the name |
+| `Nonexistent function 'foward'` | Spelling | Read the red text: it quotes the name. Compare with `robot.gd` |
 | `Too few arguments for "zig()" call` | Defined `zig(width)` and called `zig()` | Give it a number |
 | Level 8 works, then doesn't | Hard-coded turn | Ask the robot |
 | Replay too slow / fast | | `-` / `+`, or set `DEFAULT_STEP_TIME` in `robot_engine.gd` |
@@ -338,27 +362,24 @@ variant headlessly; you never need it in class.
 table shows function call · expected · returned · result, and a diagram runs each row
 through *arguments in → the function works → the return value comes out*.
 
-The student copy ships every function as a stub:
+The student copy ships every function as a stub, no comments, no types:
 
 ```gdscript
-# Returns double the number.  (an int)
-func double(x: int):
+func double(x):
 	pass
 ```
 
 Every row starts red: *"returned nothing - did you print instead of return?"*. Fix one
-together, `return x * 2`, SPACE, three rows go green. They do the rest.
-
-> The stubs have no `-> int` on purpose: a function that promises a return type and only
-> says `pass` will not even parse. The card shows the typed versions as the finished form.
+together, `return x * 2`, SPACE, three rows go green. They do the rest. What each
+function must give back is in the table on screen and on the card.
 
 ### Bonus rows
 
 The last five rows are marked ★ and stay grey ("bonus - optional") until the function
-exists: `is_even(n) -> bool` (hint on the card: `n % 2`) and `sign_of(n) -> String`
+returns something: `is_even(n)` (hint on the card: `n % 2`) and `sign_of(n)`
 returning `"+"`, `"-"` or `"0"`. The summary counts them separately: *13 of 13 passed ·
-bonus 0 of 5* is a finished session. In the student file they are commented out at the
-bottom; removing the `#` signs switches one on. `sign_of` is the first function they
+bonus 0 of 5* is a finished session. Both are stubs at the bottom of the student file,
+like the others. `sign_of` is the first function they
 write with `if / elif` and *three* returns — worth a look over the shoulder.
 
 ### The mistakes the table is built to catch
@@ -366,8 +387,8 @@ write with `if / elif` and *three* returns — worth a look over the shoulder.
 | Student writes | Table says | Say |
 |---|---|---|
 | `print(x * 2)` | `returned nothing - did you print instead of return?` | *"`print` shows it to you. `return` hands it back to whoever asked. Only one of those is an answer."* |
-| `return str(a + b)` | `wrong type: a String, not int` | types again |
-| `return n > 50` for `is_big` | `wrong` with the value | read the comment: bigger than 100 |
+| `return str(a + b)` | `wrong type: a String, not int` | *"`"5"` is text. The test wanted the number 5."* |
+| `return n > 50` for `is_big` | `wrong` with the value | the card: bigger than 100 |
 | forgets `random_spot` | `not defined` in grey | |
 | `return Vector2(2000, 300)` | `off the screen (x 40-980, y 120-480)` | |
 | `return Vector2(100, 200)` | `the same spot every time - not random` | |
@@ -381,9 +402,9 @@ write with `if / elif` and *three* returns — worth a look over the shoulder.
 `loops/loops_and_arrays.gd`. Three member variables at the top:
 
 ```gdscript
-var how_many := 5
-var names := ["Amy", "Ben", "Cho"]
-var gap := 60
+var how_many = 5
+var names = ["Amy", "Ben", "Cho"]
+var gap = 60
 ```
 
 A row of numbered boxes from `for i in range(how_many)`, and the list of names from
@@ -419,7 +440,7 @@ next thing they build. Space Invaders is where they *write* them.
 ```gdscript
 	for row in range(3):
 		for col in range(how_many):
-			var box := ColorRect.new()
+			var box = ColorRect.new()
 			box.size = Vector2(40, 40)
 			box.position = Vector2(col * gap, 200 + row * 50)
 			add_child(box)
@@ -428,7 +449,7 @@ next thing they build. Space Invaders is where they *write* them.
    *"How many boxes? Three rows of `how_many`. The inside loop runs all the way through
    for every single turn of the outside one."*
 3. **Backwards.** `for i in range(how_many - 1, -1, -1)` — start, stop, step. Print `i`.
-4. **The sum.** `var total := 0`, then `for n in [3, 8, 4]: total += n`, then `print(total)`.
+4. **The sum.** `var total = 0`, then `for n in [3, 8, 4]: total += n`, then `print(total)`.
    The accumulator pattern; every score in every game is this.
 
 ---

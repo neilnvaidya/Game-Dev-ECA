@@ -12,14 +12,17 @@ Open `return_values/return_values.tscn` and press **F6**. Every row is red. Open
 ## `print` is not `return`
 
 ```gdscript
-func double(x: int):
-	print(x * 2)      # shows it to YOU. The game gets nothing.
+func double(x):
+	print(x * 2)
 ```
 
 ```gdscript
-func double(x: int):
-	return x * 2      # hands it BACK. Now double(4) IS 8.
+func double(x):
+	return x * 2
 ```
+
+`print` shows it to **you**. The game gets nothing. `return` hands it **back**: now
+`double(4)` **is** 8.
 
 The table says *"returned nothing - did you print instead of return?"* when you do the
 first one.
@@ -41,20 +44,18 @@ first one.
 
 ---
 
-## The finished form
-
-When a function promises what it gives back, you write the type after an arrow:
+## Finished examples
 
 ```gdscript
-func double(x: int) -> int:
+func double(x):
 	return x * 2
 
 
-func is_big(n: int) -> bool:
+func is_big(n):
 	return n > 100
 
 
-func greet(name: String) -> String:
+func greet(name):
 	return "Hello, " + name + "!"
 ```
 
@@ -62,7 +63,7 @@ func greet(name: String) -> String:
 reaches wins:
 
 ```gdscript
-func bigger(a: int, b: int) -> int:
+func bigger(a, b):
 	if a > b:
 		return a
 	return b
@@ -74,13 +75,12 @@ func bigger(a: int, b: int) -> int:
 
 ## ★ Bonus — two more, if all six are green
 
-At the bottom of your file, two functions are switched off with `#`. Remove the `#` signs
-and make them pass:
+At the bottom of your file are two more stubs. Make them pass:
 
 | Function | Must return | Hint |
 |---|---|---|
-| `is_even(4)`, `is_even(7)` | `true`, `false` — a bool | `n % 2` is the remainder after dividing by 2 |
-| `sign_of(5)`, `sign_of(-2)`, `sign_of(0)` | `"+"`, `"-"`, `"0"` — a String | `if` / `elif` / and a last `return` for zero |
+| `is_even(4)`, `is_even(7)` | `true`, `false` | `n % 2` is the remainder after dividing by 2 |
+| `sign_of(5)`, `sign_of(-2)`, `sign_of(0)` | `"+"`, `"-"`, `"0"` | `if` / `elif` / and a last `return` for zero |
 
 The summary says *bonus 0 of 5* until you do. That is fine.
 
@@ -100,8 +100,8 @@ _________________________________________________________________
 | Table says | It means |
 |---|---|
 | `returned nothing - did you print instead of return?` | no `return` line ran |
-| `wrong type: a String, not int` | you returned text; drop the quotes or the `str()` |
-| `wrong` | the maths is off — read the comment above the function |
+| `wrong type: a String, not int` | you returned text, like `"5"`; drop the quotes or the `str()` |
+| `wrong` | the maths is off — check the table above |
 | `not defined` | the function is missing or its name is spelt differently |
 | `off the screen` | check the four numbers in `randi_range` |
 | `the same spot every time` | you returned a fixed `Vector2` |

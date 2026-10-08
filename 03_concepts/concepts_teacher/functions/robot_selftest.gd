@@ -130,7 +130,7 @@ func check_rules() -> void:
 	print("pick_up rule: empty cell is a message, coin cell collects")
 
 
-class HardCodedTurn extends RobotEngine:
+class HardCodedTurn extends Robot:
 	func run():
 		forward(3)
 		turn_left()

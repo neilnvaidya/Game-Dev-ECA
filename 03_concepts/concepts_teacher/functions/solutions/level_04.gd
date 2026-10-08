@@ -1,12 +1,7 @@
-extends RobotEngine
+extends Robot
 
-# ============================================
-#  FUNCTIONS - solution for level 4
-#  (teacher copy only - paste over level_04/level_04_robot.gd)
-# ============================================
-
-var level := 4
-var paint_colour := Color.SKY_BLUE
+var level = 4
+var paint_colour = Color.SKY_BLUE
 
 
 func run():
@@ -20,7 +15,6 @@ func run():
 	forward()
 
 
-# Paints an L: three cells down, then two cells across.
 func letter_l():
 	paint()
 	turn_right()

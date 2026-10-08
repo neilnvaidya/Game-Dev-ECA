@@ -66,7 +66,7 @@ layout_mode = 2
 theme_override_fonts/font = SubResource("Font_mono")
 theme_override_font_sizes/font_size = 18
 
-[node name="Var7" type="Label" parent="Panel/Column/Variables"]
+[node name="Var7" type="Label" parent="Panel/Column/Variables" unique_id=2022639961]
 layout_mode = 2
 theme_override_fonts/font = SubResource("Font_mono")
 theme_override_font_sizes/font_size = 18

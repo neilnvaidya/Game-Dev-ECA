@@ -18,7 +18,11 @@ In the game: **SPACE** run again · **R** reset · **+ / -** speed · **ESC** me
 
 ## The robot's functions
 
-Some **do** something. Some **give back** an answer. Look at the Returns column.
+Your file starts with `extends Robot`. That means your robot can use every function in
+`functions/robot.gd`. Open it and look — they are ordinary functions, written the same way
+you will write your own. Hold **Ctrl** (Mac: **Cmd**) and click `Robot` to jump there.
+
+Some **do** something. Some **give back** an answer — those have `return` in them.
 
 | Function | You give it | It gives back | What it does |
 |---|---|---|---|
@@ -27,7 +31,7 @@ Some **do** something. Some **give back** an answer. Look at the Returns column.
 | `turn_right()` | — | nothing | turn 90° right |
 | `paint()` | — | nothing | paint the cell it is on |
 | `pick_up()` | — | nothing | pick up the coin it is standing on |
-| `say(text)` | text in quotes | nothing | speech bubble. A number needs `str()`: `say(str(4))` |
+| `say(words)` | text in quotes, or a number | nothing | speech bubble: `say("hi")`, `say(4)` |
 | `is_wall_ahead()` | — | **true / false** | is there a wall in front? |
 | `is_on_coin()` | — | **true / false** | is it standing on a coin? |
 | `is_on_star()` | — | **true / false** | is it standing on the star? |
@@ -83,8 +87,8 @@ The bar counts your **lines**. Fewest lines wins. Legend: `#` wall · `.` floor 
 
 **2 · Turning** — reach the star. Three east, turn, two south.
 
-**3 · Defining a function** — three identical steps, up and right. Write `step_up()`
-once, call it three times. Twelve lines or ten?
+**3 · Defining a function** — three identical steps, up and right. `step_up()` is
+started for you. Finish it, then call it three times.
 ```
 ###.*#######
 ##..########
@@ -102,8 +106,8 @@ star in the far corner. Put the painting in its own function.
 ######*#####
 ```
 
-**6 · Parameters** — three zigzags: 2 wide, 4 wide, 3 wide. Write `zig(width)` once.
-Call it three times.
+**6 · Parameters** — three zigzags: 2 wide, 4 wide, 3 wide. `zig(width)` is started
+for you. Finish it, then call it three times.
 ```
 #S..########
 ###.....####
@@ -112,7 +116,7 @@ Call it three times.
 ```
 
 **7 · Return values** — four coins in a row, star at the end. Pick them all up, then
-`say(str(coins_collected()))`.
+`say(coins_collected())`.
 ```
 #Soooo*#####
 ```
@@ -172,7 +176,6 @@ S.........*#
 | `Crashed into a wall after N steps.` | Look at the robot's nose. Count the cells again |
 | `Nonexistent function 'foward'` | Spelling — the message quotes what you typed |
 | `Too few arguments for "zig()"` | `zig()` needs a number: `zig(4)` |
-| `argument 1 should be "String" but is "int"` | `say` wants text: `say(str(...))` |
 | `Only write run() and your own functions in this file.` | Delete `_process` or `_ready` |
 | `Write your program inside run(), then press SPACE.` | `run()` still says `pass` |
 

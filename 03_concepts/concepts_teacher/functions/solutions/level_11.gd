@@ -1,12 +1,6 @@
-extends RobotEngine
+extends Robot
 
-# ============================================
-#  FUNCTIONS - solution for level 11
-#  (teacher copy only - paste over level_11/level_11_robot.gd)
-# ============================================
-
-var level := 11
-var paint_colour := Color.SKY_BLUE
+var level = 11
 
 
 func run():
@@ -15,7 +9,6 @@ func run():
 	forward(6)
 
 
-# One leg of the spiral: walk, then turn the corner.
 func leg(length):
 	forward(length)
 	turn_right()

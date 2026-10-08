@@ -1,23 +1,23 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://baoqv4d46oqii"]
 
-[ext_resource type="Script" path="res://first_steps/first_steps.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://br7blgi428k3c" path="res://first_steps/first_steps.gd" id="1_script"]
 
 [sub_resource type="SystemFont" id="Font_mono"]
 font_names = PackedStringArray("Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace")
 
-[node name="FirstSteps" type="Node2D"]
+[node name="FirstSteps" type="Node2D" unique_id=2032552666]
 script = ExtResource("1_script")
 
-[node name="Square" type="ColorRect" parent="."]
+[node name="Square" type="ColorRect" parent="." unique_id=508940865]
 offset_left = 100.0
 offset_top = 284.0
 offset_right = 180.0
 offset_bottom = 364.0
 color = Color(1, 0.6, 0.2, 1)
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=209771643]
 
-[node name="Title" type="Label" parent="UI"]
+[node name="Title" type="Label" parent="UI" unique_id=1282934730]
 offset_left = 40.0
 offset_top = 14.0
 offset_right = 800.0
@@ -25,7 +25,7 @@ offset_bottom = 50.0
 theme_override_font_sizes/font_size = 24
 text = "First Steps  -  change a number, press F5, see what happens"
 
-[node name="Info" type="Label" parent="UI"]
+[node name="Info" type="Label" parent="UI" unique_id=1007440676]
 offset_left = 40.0
 offset_top = 60.0
 offset_right = 600.0
@@ -35,7 +35,7 @@ theme_override_fonts/font = SubResource("Font_mono")
 theme_override_font_sizes/font_size = 28
 text = "speed = "
 
-[node name="Hint" type="Label" parent="UI"]
+[node name="Hint" type="Label" parent="UI" unique_id=149852628]
 offset_left = 40.0
 offset_top = 600.0
 offset_right = 1112.0

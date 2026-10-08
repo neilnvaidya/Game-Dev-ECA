@@ -21,7 +21,7 @@ const TESTS := [
 	{ "fn": "bigger", "args": [12, 5], "expected": 12 },
 	{ "fn": "bigger", "args": [7, 7], "expected": 7 },
 	{ "fn": "random_spot", "args": [], "expected": null },   # checked specially: 20 calls, type and range
-	# Bonus rows: optional. Grey until the function exists, then marked like the rest.
+	# Bonus rows: optional. Grey until the function returns something, then marked like the rest.
 	{ "fn": "is_even", "args": [4], "expected": true, "bonus": true },
 	{ "fn": "is_even", "args": [7], "expected": false, "bonus": true },
 	{ "fn": "sign_of", "args": [5], "expected": "+", "bonus": true },
@@ -103,7 +103,11 @@ func check(fn: String, args: Array, expected, bonus: bool = false) -> Dictionary
 		row["colour"] = COLOUR_MISSING
 		return row
 	var returned = $MyFunctions.callv(fn, args)
-	if returned == null:
+	if returned == null and bonus:
+		row["returned"] = "-"
+		row["verdict"] = MSG_BONUS
+		row["colour"] = COLOUR_MISSING
+	elif returned == null:
 		row["returned"] = "nothing"
 		row["verdict"] = MSG_NOTHING
 	elif typeof(returned) != typeof(expected):

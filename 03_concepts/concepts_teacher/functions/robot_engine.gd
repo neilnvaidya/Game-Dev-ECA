@@ -3,10 +3,10 @@ extends Sprite2D
 
 # ============================================
 #  ROBOT ENGINE
-#  The robot's brain. Each level_XX_robot.gd
-#  extends this, so the functions in "the robot
-#  API" below are the ones students call inside
-#  run(). Students never edit this file.
+#  The robot's brain. robot.gd extends this and
+#  holds the functions students call (forward(),
+#  turn_left() ...). Each level_XX_robot.gd
+#  extends Robot. Students never edit this file.
 #
 #  The Robot node sits inside a level scene
 #  (functions/level_XX/level_XX.tscn) next to the
@@ -119,63 +119,6 @@ func load_level(number: int, which_variant: int = -1) -> void:
 		which_variant = randi_range(0, maps.size() - 1)
 	variant = which_variant
 	model.load_map(maps[variant])
-
-
-# ---------- the robot API ----------
-# forward(n)        move n cells the way you are facing (n is optional, normally 1)
-# turn_left()       spin 90 degrees anticlockwise
-# turn_right()      spin 90 degrees clockwise
-# paint()           fill the cell you are on with paint_colour
-# pick_up()         pick up the coin you are standing on
-# say(text)         show a speech bubble for one step  (numbers need str())
-# is_wall_ahead()   -> bool
-# is_on_coin()      -> bool
-# is_on_star()      -> bool
-# coins_collected() -> int
-# steps_taken()     -> int
-
-func forward(n: int = 1) -> void:
-	model.forward(n)
-
-
-func turn_left() -> void:
-	model.turn_left()
-
-
-func turn_right() -> void:
-	model.turn_right()
-
-
-func paint() -> void:
-	model.paint()
-
-
-func pick_up() -> void:
-	model.pick_up()
-
-
-func say(text: String) -> void:
-	model.say(text)
-
-
-func is_wall_ahead() -> bool:
-	return model.is_wall_ahead()
-
-
-func is_on_coin() -> bool:
-	return model.is_on_coin()
-
-
-func is_on_star() -> bool:
-	return model.is_on_star()
-
-
-func coins_collected() -> int:
-	return model.coins_collected()
-
-
-func steps_taken() -> int:
-	return model.steps_taken()
 
 
 # ---------- keys ----------

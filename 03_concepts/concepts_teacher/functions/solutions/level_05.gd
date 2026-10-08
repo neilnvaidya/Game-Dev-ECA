@@ -1,12 +1,6 @@
-extends RobotEngine
+extends Robot
 
-# ============================================
-#  FUNCTIONS - solution for level 5
-#  (teacher copy only - paste over level_05/level_05_robot.gd)
-# ============================================
-
-var level := 5
-var paint_colour := Color.SKY_BLUE
+var level = 5
 
 
 func run():

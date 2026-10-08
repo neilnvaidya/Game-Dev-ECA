@@ -17,7 +17,7 @@ const path = require("path");
 // ---- settings ----
 const ROOT = ".";                                   // root folder, relative to where you run this
 const TEACHER = "Teacher";                          // the one folder to skip
-const REPO = path.join(ROOT, TEACHER, "Game Dev ECA");
+const REPO = path.join(ROOT, TEACHER, "Game-Dev-ECA");
 // ------------------
 
 const args = process.argv.slice(2);

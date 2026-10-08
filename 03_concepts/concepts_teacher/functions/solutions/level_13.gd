@@ -1,12 +1,6 @@
-extends RobotEngine
+extends Robot
 
-# ============================================
-#  FUNCTIONS - solution for level 13
-#  (teacher copy only - paste over level_13/level_13_robot.gd)
-# ============================================
-
-var level := 13
-var paint_colour := Color.SKY_BLUE
+var level = 13
 
 
 func run():
@@ -14,7 +8,6 @@ func run():
 		tooth()
 
 
-# Step to the next tooth, climb it, take the coin, come back down, face east again.
 func tooth():
 	forward(2)
 	turn_left()

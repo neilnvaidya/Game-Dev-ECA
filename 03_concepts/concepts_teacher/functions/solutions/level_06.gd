@@ -1,12 +1,6 @@
-extends RobotEngine
+extends Robot
 
-# ============================================
-#  FUNCTIONS - solution for level 6
-#  (teacher copy only - paste over level_06/level_06_robot.gd)
-# ============================================
-
-var level := 6
-var paint_colour := Color.SKY_BLUE
+var level = 6
 
 
 func run():
@@ -15,8 +9,7 @@ func run():
 	zig(3)
 
 
-# One zigzag: across by width, then down one.
-func zig(width: int):
+func zig(width):
 	forward(width)
 	turn_right()
 	forward()

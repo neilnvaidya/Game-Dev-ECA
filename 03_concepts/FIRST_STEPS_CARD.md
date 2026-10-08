@@ -17,7 +17,7 @@ Name: ______________________     Machine: ______
 ## We do (together)
 
 ```gdscript
-var speed := 100.0
+var speed = 100.0
 ```
 
 `speed` is a **variable**: a name with a value inside. Change `100.0` to `400.0`. F5.
@@ -39,8 +39,8 @@ It tells you the line. Put the quotes back.
 1. Change the colour. Try `Color.RED`, `Color.SKY_BLUE`, `Color.LIME`.
 2. Change the speed. What does `-100.0` do?
 3. The square comes back on the left when it leaves on the right. Make it come back on
-   the **right** when it leaves on the **left**. Step 4 in the file shows you where. Copy
-   the two lines above it and change two things.
+   the **right** when it leaves on the **left**. Find the `if` that does the right edge.
+   Copy its two lines underneath and change two things.
 
 ---
 

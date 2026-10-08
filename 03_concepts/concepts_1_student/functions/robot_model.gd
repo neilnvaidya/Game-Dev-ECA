@@ -33,6 +33,8 @@ var steps := 0
 var collected := 0
 var crashed := false
 var overflow := false
+var got_nothing := false
+var nothing_from := ""
 var trace: Array[Dictionary] = []
 
 
@@ -49,6 +51,8 @@ func load_map(rows: Array) -> void:
 	collected = 0
 	crashed = false
 	overflow = false
+	got_nothing = false
+	nothing_from = ""
 	facing = 0
 	assert(rows.size() == ROWS, "A map needs %d rows" % ROWS)
 	for y in range(ROWS):
@@ -73,7 +77,10 @@ func load_map(rows: Array) -> void:
 
 # ---------- the robot API (called by the student's program) ----------
 
-func forward(n: int = 1) -> void:
+func forward(n = 1) -> void:
+	if n == null:
+		give_nothing("forward")
+		return
 	for i in range(n):
 		if not can_act():
 			return
@@ -153,10 +160,19 @@ func steps_taken() -> int:
 	return steps
 
 
+# A function the student wrote gave back nothing, and the robot was handed it.
+func give_nothing(function_name: String) -> void:
+	if not can_act():
+		return
+	got_nothing = true
+	nothing_from = function_name
+	record({ "type": "nothing" })
+
+
 # ---------- used by the engine and the self-test ----------
 
 func is_complete() -> bool:
-	return not crashed and not overflow and cell == star and coins.is_empty()
+	return not crashed and not overflow and not got_nothing and cell == star and coins.is_empty()
 
 
 func coins_left() -> int:
@@ -170,7 +186,7 @@ func is_blocked(at: Vector2i) -> bool:
 
 
 func can_act() -> bool:
-	return not crashed and not overflow
+	return not crashed and not overflow and not got_nothing
 
 
 # Every event goes through here, so the runaway check lives in one place.

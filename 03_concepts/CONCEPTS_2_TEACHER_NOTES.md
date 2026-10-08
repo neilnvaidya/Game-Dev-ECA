@@ -2,17 +2,9 @@
 
 **Game Dev ECA · Godot 4.7 · Primary 5–6 · after Concepts 1**
 
-Return values and loops. One Godot project, `concepts_2`. It assumes the robot levels from
-**Concepts 1**.
-
-Every segment runs the same way: **I do** (you, on the projector, they watch), **we do**
-(you type a line, they type the same line, everyone presses F5), **you do** (three tasks on
-the card, five minutes, you circulate). Say which part you are in.
-
-| Scene | Idea | Minutes | Students follow on their machines? |
-|---|---|---|---|
-| Return Values | a function hands an answer back | 15 | yes — make the table go green |
-| Loops & Arrays | a loop repeats, an array is a list | 20 | no, then yes for the last five minutes |
+Return values and loops, with the same robot as Concepts 1. One Godot project,
+`concepts_2`. Same rules as before: write inside `run()`, press **F6**, watch the replay,
+fewest lines wins. Everything they learned in Concepts 1 still works here.
 
 ---
 
@@ -20,120 +12,69 @@ the card, five minutes, you circulate). Say which part you are in.
 
 | File | What it is |
 |---|---|
-| `concepts_2_teacher/` | Complete. Yours. |
-| `concepts_2_student/` + `.zip` | Same project, `my_functions.gd` reduced to stubs. Copy to the lab machines. |
-| `RETURN_VALUES_CARD` | **Print one per student.** The six functions and their tests. |
+| `concepts_2_teacher/` | Complete, with the solutions in `functions/solutions/`. Yours. |
+| `concepts_2_student/` + `.zip` | Same project. Levels empty, no solutions. Copy to the lab machines. |
+| `RETURN_AND_LOOPS_CARD` | **Print one per student.** The robot's functions, the four new ideas, the 17 levels. |
 
-Open it: Godot → Import → the folder. F5 gives the menu. Each scene also runs on its own
-with F6 while it is open. **ESC** returns to the menu from any scene. Every key in these
-notes works with or without Shift, so `+` and `=` are the same key.
+Open it: Godot → Import → the folder. F5 gives the menu; the robot button opens the level
+chooser. Or open `functions/level_XX/level_XX.tscn` and press **F6**.
 
 ---
 
-## 1. Return Values  *(15 minutes)*
+## What is new compared with Concepts 1
 
-`return_values/`. Students edit `my_functions.gd` and press SPACE (or the button). The
-table shows function call · expected · returned · result, and a diagram runs each row
-through *arguments in → the function works → the return value comes out*.
+- **Three robot functions that give back an answer:** `coins_collected()`,
+  `steps_taken()` (numbers) and `say()` to show them.
+- **They write functions that `return`.** If a function forgets `return` and the robot is
+  handed nothing, the bar goes red: *"forward() was given nothing. Did your function
+  return?"* Say: *"`print` shows you. `return` hands it back. The robot needs it handed back."*
+- **Loops.** A runaway `while` is caught: after 1000 moves the bar goes amber —
+  *"Your program never stopped. Check your loop's condition."*
 
-The student copy ships every function as a stub, no comments, no types:
+`functions/robot.gd` shows every function the robot has. Open it on the projector:
+`coins_collected()` is just `return model.coins_collected()` — *"that's all a return is."*
 
-```gdscript
-func double(x):
-	pass
+---
+
+## The levels
+
+Every idea has **one new level and two practice levels** with almost the same code. Teach
+at the new level, then let them do the practice levels alone.
+
+| Levels | Idea | Starts with | Watch for / say | Answer shape |
+|---|---|---|---|---|
+| 1–3 | Return values | 1: `forward()`, `pick_up()`, `say(coins_collected())`. 2–3: `pass` | `coins_collected()` **is** a number. 2 uses `steps_taken()` | `pick_up()` per coin, then `say(coins_collected())` |
+| 4–6 | Your own return | 4: `double(n)` with `pass` — run it first and read the red bar. 5–6: `pass` | 5 can be cheated with `forward(5)` — the point is `add(2, 3)`. 6 has two maps: `is_clear()` returns `not is_wall_ahead()` | `func double(n): return n * 2` |
+| 7–9 | For loops | 7: `for i in range(8):` with `forward()` inside | *"The lines inside run 8 times."* 8 puts `step_up()` in the loop; 9 is the coin square with `side()` | `for i in range(n):` … |
+| 10–12 | Lists | 10: `for width in [2, 4, 3]:` with `pass` | Same maps as the Concepts 1 parameter levels. *"Last time: `zig(2)`, `zig(4)`, `zig(3)`. Now one loop."* | `for width in [2, 4, 3]: zig(width)` |
+| 13–15 | While loops | 13: `while not is_wall_ahead():` with `pass` | three maps each, random on SPACE — a counted loop only works sometimes. 14 needs two loops and a turn | `while not is_wall_ahead(): forward()` |
+| 16–17 | ★ Bonus | `pass` | Spiral and Comb from Concepts 1, now with loops. Compare line counts with last time | Spiral 7 lines · Comb 12 |
+
+All 17 answers are in `solutions/level_XX.gd`. `robot_selftest.gd` checks every one on
+every map:
+
+```
+godot --headless --path concepts_2_teacher --script res://functions/robot_selftest.gd
 ```
 
-Every row starts red: *"returned nothing - did you print instead of return?"*. Fix one
-together, `return x * 2`, SPACE, three rows go green. They do the rest. What each
-function must give back is in the table on screen and on the card.
+---
 
-### Bonus rows
+## What breaks
 
-The last five rows are marked ★ and stay grey ("bonus - optional") until the function
-returns something: `is_even(n)` (hint on the card: `n % 2`) and `sign_of(n)`
-returning `"+"`, `"-"` or `"0"`. The summary counts them separately: *13 of 13 passed ·
-bonus 0 of 5* is a finished session. Both are stubs at the bottom of the student file,
-like the others. `sign_of` is the first function they
-write with `if / elif` and *three* returns — worth a look over the shoulder.
-
-### The mistakes the table is built to catch
-
-| Student writes | Table says | Say |
+| What they see | What happened | Fix |
 |---|---|---|
-| `print(x * 2)` | `returned nothing - did you print instead of return?` | *"`print` shows it to you. `return` hands it back to whoever asked. Only one of those is an answer."* |
-| `return str(a + b)` | `wrong type: a String, not int` | *"`"5"` is text. The test wanted the number 5."* |
-| `return n > 50` for `is_big` | `wrong` with the value | the card: bigger than 100 |
-| forgets `random_spot` | `not defined` in grey | |
-| `return Vector2(2000, 300)` | `off the screen (x 40-980, y 120-480)` | |
-| `return Vector2(100, 200)` | `the same spot every time - not random` | |
-
-`random_spot` is checked twenty times. Point out it is the exact line from Whack-a-Mole.
-
----
-
-## 2. Loops & Arrays  *(20 minutes)*
-
-`loops/loops_and_arrays.gd`. Three member variables at the top:
-
-```gdscript
-var how_many = 5
-var names = ["Amy", "Ben", "Cho"]
-var gap = 60
-```
-
-A row of numbered boxes from `for i in range(how_many)`, and the list of names from
-`for name in names`, shown as `names[0] = "Amy"` so the index is next to the value.
-
-### Running order
-
-1. Run it. Read the loop header on screen: *"for each number in 0 up to how_many, draw a
-   box. `i` is the number. Boxes are numbered from 0."*
-2. Keys, predict-then-press as in Assignment & Scope:
-
-| Key | Statement | Point |
-|---|---|---|
-| `1` | `names.append("Dan")` | add to the end |
-| `2` | `names.pop_back()` | take from the end |
-| `3` | `print(names.size())` | how many |
-| `4` | `print(names[0])` | the first one is number 0 |
-| `5` | `print(names[99])` | **the error.** In the editor's debugger: `Out of bounds get index '99' (on base: 'Array')`. *"There is no number 99. The list has three things, numbered 0, 1, 2. Read it: out of bounds, index 99, on an Array."* The scene keeps running. |
-| `6` | `how_many += 1` | the loop draws one more; hold it down and watch them wrap |
-
-3. Last five minutes on their machines: change the three values, add a fourth name, set
-   `how_many` to 40.
-
-This is enough to *read* every loop in the cookbook and in Space Invaders, which is the
-next thing they build. Space Invaders is where they *write* them.
-
-### Stretch (on their machines, below the "don't change" line)
-
-1. **Index and value together.** In `_ready`, `for i in range(names.size()): print(i, " ", names[i])`.
-   Two ways to loop over the same list; the second one knows *where* it is.
-2. **A grid.** Two loops, one inside the other — Space Invaders' first step, ten minutes early:
-
-```gdscript
-	for row in range(3):
-		for col in range(how_many):
-			var box = ColorRect.new()
-			box.size = Vector2(40, 40)
-			box.position = Vector2(col * gap, 200 + row * 50)
-			add_child(box)
-```
-
-   *"How many boxes? Three rows of `how_many`. The inside loop runs all the way through
-   for every single turn of the outside one."*
-3. **Backwards.** `for i in range(how_many - 1, -1, -1)` — start, stop, step. Print `i`.
-4. **The sum.** `var total = 0`, then `for n in [3, 8, 4]: total += n`, then `print(total)`.
-   The accumulator pattern; every score in every game is this.
-
----
+| `forward() was given nothing. Did your function return?` | Their function has no `return`, or `print` instead of `return` | Add `return` |
+| `say() was given nothing...` | Same, inside `say(...)` | Add `return` |
+| `Your program never stopped.` | `while` condition never becomes false, or nothing moves inside the loop | The loop must move the robot and ask the robot |
+| Loop body runs once | Lines not indented under `for` | Tab |
+| `Expected ":"` | `for`, `while`, `func`, `if` lines end with `:` | Add `:` |
+| A While level works, then doesn't | Hard-coded distance | Use `while not is_wall_ahead():` |
 
 ---
 
 ## Editor checklist (what headless testing cannot see)
 
-- [ ] Menu: two buttons, each opens its scene; ESC returns from every scene
-- [ ] Each scene also runs alone with F6
-- [ ] Return Values: green with the teacher file, all red with the student stub, `not defined` when a function is deleted
-- [ ] Loops & Arrays: colours of the boxes distinct; wrapping when `how_many` is large
-- [ ] Every scene at projector size: nothing important under 16 px
+- [ ] Menu: one button; it opens the level chooser; ESC returns
+- [ ] Level 4 student file: the red "given nothing" message fits in the bar
+- [ ] Levels 13–15 change map on SPACE
+- [ ] A runaway `while true: pass` hangs Godot (it never asks the robot) — Escape out; worth knowing before class

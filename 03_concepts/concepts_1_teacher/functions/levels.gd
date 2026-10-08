@@ -197,115 +197,7 @@ const LEVELS: Array[Dictionary] = [
 		"##########*#",
 		"############" ] },
 
-	{ "name": "22 · Return values", "goal": "Pick up all four coins, then say how many you have.", "map": [
-		"############",
-		"############",
-		"#Soooo*#####",
-		"############",
-		"############",
-		"############" ] },
-
-	{ "name": "23 · Return values (practice)", "goal": "Reach the star, then say how many steps you took.", "map": [
-		"############",
-		"#S.....#####",
-		"######.#####",
-		"######.#####",
-		"######*#####",
-		"############" ] },
-
-	{ "name": "24 · Return values (practice)", "goal": "Pick up every coin, then say how many you have.", "map": [
-		"############",
-		"#Sooo#######",
-		"####o#######",
-		"####o#######",
-		"####*#######",
-		"############" ] },
-
-	{ "name": "25 · For loops", "goal": "Eight coins in a row. Use a for loop.", "map": [
-		"############",
-		"############",
-		"#Soooooooo*#",
-		"############",
-		"############",
-		"############" ] },
-
-	{ "name": "26 · For loops (practice)", "goal": "Four steps up. Use step_up() inside a for loop.", "map": [
-		"############",
-		"#####.*#####",
-		"####..######",
-		"###..#######",
-		"##..########",
-		"##S#########" ] },
-
-	{ "name": "27 · For loops (practice)", "goal": "Collect every coin around the square and come home.", "map": [
-		"....@oooo...",
-		"....o...o...",
-		"....o...o...",
-		"....o...o...",
-		"....ooooo...",
-		"............" ] },
-
-	{ "name": "28 · While loops", "goal": "Walk to the star. You don't know how far away it is.", "maps": [
-		[ "############",
-		  "############",
-		  "S...*#######",
-		  "############",
-		  "############",
-		  "############" ],
-		[ "############",
-		  "############",
-		  "S......*####",
-		  "############",
-		  "############",
-		  "############" ],
-		[ "############",
-		  "############",
-		  "S.........*#",
-		  "############",
-		  "############",
-		  "############" ] ] },
-
-	{ "name": "29 · While loops (practice)", "goal": "Walk to the wall, turn left, walk to the wall again.", "maps": [
-		[ "############",
-		  "####*#######",
-		  "####.#######",
-		  "####.#######",
-		  "S....#######",
-		  "############" ],
-		[ "############",
-		  "############",
-		  "########*###",
-		  "########.###",
-		  "S........###",
-		  "############" ],
-		[ "############",
-		  "##*#########",
-		  "##.#########",
-		  "##.#########",
-		  "S..#########",
-		  "############" ] ] },
-
-	{ "name": "30 · While loops (practice)", "goal": "Walk to the star, then say how many steps it took.", "maps": [
-		[ "############",
-		  "############",
-		  "############",
-		  "S..*########",
-		  "############",
-		  "############" ],
-		[ "############",
-		  "############",
-		  "############",
-		  "S.....*#####",
-		  "############",
-		  "############" ],
-		[ "############",
-		  "############",
-		  "############",
-		  "S........*##",
-		  "############",
-		  "############" ] ] },
-
-	{ "name": "31 · ★ Spiral", "goal": "Walk the spiral to the star. Fewest lines wins.", "map": [
+	{ "name": "22 · ★ Spiral", "goal": "Walk the spiral to the star. Write leg(length).", "map": [
 		"############",
 		"#S.........#",
 		"##......*#.#",
@@ -313,7 +205,7 @@ const LEVELS: Array[Dictionary] = [
 		"##.........#",
 		"############" ] },
 
-	{ "name": "32 · ★ Your initial", "goal": "Paint your initial (at least 8 cells), then reach the star.", "map": [
+	{ "name": "23 · ★ Your initial", "goal": "Paint your initial (at least 8 cells), then reach the star.", "map": [
 		"############",
 		"#S....#....#",
 		"#.....#....#",
@@ -321,7 +213,7 @@ const LEVELS: Array[Dictionary] = [
 		"#.....#...*#",
 		"############" ] },
 
-	{ "name": "33 · ★ Comb", "goal": "A coin at the tip of every tooth. Write tooth(), use it five times.", "map": [
+	{ "name": "24 · ★ Comb", "goal": "A coin at the tip of every tooth. Write tooth(), use it five times.", "map": [
 		"############",
 		"##o#o#o#o#o#",
 		"##.#.#.#.#.#",

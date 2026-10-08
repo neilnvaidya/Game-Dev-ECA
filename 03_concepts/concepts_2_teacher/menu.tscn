@@ -40,17 +40,10 @@ offset_right = 776.0
 offset_bottom = 590.0
 theme_override_constants/separation = 12
 
-[node name="ReturnValues" type="Button" parent="Buttons"]
+[node name="Functions" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Return Values"
+text = "The robot — return values and loops"
 
-[node name="Loops" type="Button" parent="Buttons"]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Loops & Arrays"
-
-[connection signal="pressed" from="Buttons/ReturnValues" to="." method="_on_return_values_pressed"]
-[connection signal="pressed" from="Buttons/Loops" to="." method="_on_loops_pressed"]
+[connection signal="pressed" from="Buttons/Functions" to="." method="_on_functions_pressed"]

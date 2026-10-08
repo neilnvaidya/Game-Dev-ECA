@@ -74,28 +74,43 @@ func check_solutions() -> void:
 			robot.free()
 
 
-# A hard-coded turn on level 16 must work on one variant and crash on the other,
-# and the crash / runaway rules must hold.
+const TEST_MAP := [
+	"############",
+	"#..........#",
+	"#So........#",
+	"#..........#",
+	"#..........#",
+	"############",
+]
+
+
+# On the first "If" level, a hard-coded turn must work on one map and fail on the other.
+# Then the crash, runaway, pick_up and "given nothing" rules must hold.
 func check_rules() -> void:
-	var results := []
-	for v in range(2):
-		var robot := HardCodedTurn.new()
-		robot.load_level(16, v)
-		robot.run()
-		results.append(robot.model.is_complete())
-		robot.free()
-	if results != [false, true]:
-		fail("level 16 hard-coded turn_left should fail variant A and pass variant B, got %s" % [results])
-	else:
-		print("level 16: hard-coded turn_left fails variant A, passes variant B (as intended)")
+	var if_level := 0
+	for n in range(1, RobotLevels.count() + 1):
+		if RobotLevels.LEVELS[n - 1]["name"].ends_with("· If"):
+			if_level = n
+	if if_level > 0:
+		var results := []
+		for v in range(2):
+			var robot := HardCodedTurn.new()
+			robot.load_level(if_level, v)
+			robot.run()
+			results.append(robot.model.is_complete())
+			robot.free()
+		if results != [false, true]:
+			fail("level %d hard-coded turn_left should fail map A and pass map B, got %s" % [if_level, results])
+		else:
+			print("level %d: hard-coded turn_left fails map A, passes map B (as intended)" % if_level)
 
 	var m := RobotModel.new()
-	m.load_map(RobotLevels.maps_for(1)[0])
+	m.load_map(TEST_MAP)
 	m.turn_left()
-	m.forward()            # into the top wall from row 2? no - row 1 is floor
-	m.forward()            # row 1 -> row 0 is a wall: bump
-	m.forward()            # ignored
-	m.turn_right()         # ignored
+	m.forward()
+	m.forward()
+	m.forward()
+	m.turn_right()
 	if not m.crashed:
 		fail("walking into a wall should set crashed")
 	if m.trace.back()["type"] != "bump":
@@ -107,7 +122,7 @@ func check_rules() -> void:
 	print("crash rule: bump recorded, later commands ignored")
 
 	var r := RobotModel.new()
-	r.load_map(RobotLevels.maps_for(1)[0])
+	r.load_map(TEST_MAP)
 	for i in range(RobotModel.MAX_EVENTS + 50):
 		r.turn_left()
 	if not r.overflow:
@@ -119,7 +134,7 @@ func check_rules() -> void:
 	print("runaway rule: overflow after %d events, questions end loops" % RobotModel.MAX_EVENTS)
 
 	var s := RobotModel.new()
-	s.load_map(RobotLevels.maps_for(22)[0])
+	s.load_map(TEST_MAP)
 	s.pick_up()
 	if s.trace.back()["ok"] != false or s.coins_collected() != 0:
 		fail("pick_up on an empty cell should record ok=false")
@@ -128,6 +143,14 @@ func check_rules() -> void:
 	if s.coins_collected() != 1 or s.is_on_coin():
 		fail("pick_up on a coin should collect it")
 	print("pick_up rule: empty cell is a message, coin cell collects")
+
+	var g := RobotModel.new()
+	g.load_map(TEST_MAP)
+	g.forward(null)
+	g.forward()
+	if not g.got_nothing or g.nothing_from != "forward" or g.steps_taken() != 0:
+		fail("forward(null) should stop the robot and remember forward")
+	print("nothing rule: forward(nothing) stops the robot")
 
 
 class HardCodedTurn extends Robot:

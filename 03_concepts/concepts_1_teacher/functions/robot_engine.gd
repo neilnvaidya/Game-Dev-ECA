@@ -44,6 +44,7 @@ const MSG_CRASH := "Crashed into a wall after %d steps."
 const MSG_OVERFLOW := "Your program never stopped. Check your loop's condition."
 const MSG_BAD_FILE := "Only write run() and your own functions in this file."
 const MSG_NO_RUN := "I can't find func run():"
+const MSG_NOTHING := "%s() was given nothing. Did your function return?"
 const MSG_NO_COIN := "There's no coin here."
 const MSG_NOT_ON_STAR := "Finished, but not on the star."
 const MSG_COINS_LEFT := "Finished on the star, but %d coin(s) are still on the floor."
@@ -217,6 +218,8 @@ func play_event(event: Dictionary) -> void:
 				active_tween.tween_callback(coin.hide)
 			else:
 				show_message(MSG_NO_COIN, COLOUR_BAR)
+		"nothing":
+			pass
 		"say":
 			bubble.text = event["text"]
 			bubble.reset_size()
@@ -235,7 +238,9 @@ func play_event(event: Dictionary) -> void:
 func finish() -> void:
 	step_timer.stop()
 	bubble.hide()
-	if model.crashed:
+	if model.got_nothing:
+		show_message(MSG_NOTHING % model.nothing_from, COLOUR_BAR_BAD)
+	elif model.crashed:
 		show_message(MSG_CRASH % model.steps_taken(), COLOUR_BAR_BAD)
 	elif model.overflow:
 		show_message(MSG_OVERFLOW, COLOUR_BAR_WARN)

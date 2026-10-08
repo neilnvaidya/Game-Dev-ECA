@@ -4,16 +4,19 @@ var level = 24
 
 
 func run():
-	forward()
+	tooth()
+	tooth()
+	tooth()
+	tooth()
+	tooth()
+
+
+func tooth():
+	forward(2)
+	turn_left()
+	forward(3)
 	pick_up()
-	forward()
-	pick_up()
-	forward()
-	pick_up()
-	turn_right()
-	forward()
-	pick_up()
-	forward()
-	pick_up()
-	forward()
-	say(coins_collected())
+	turn_left()
+	turn_left()
+	forward(3)
+	turn_left()

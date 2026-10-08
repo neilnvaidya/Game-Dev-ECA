@@ -14,7 +14,7 @@ the card, five minutes, you circulate). Say which part you are in.
 | First Steps | open a script, change a number, run, read the red text | session 2 | 30 | yes — this is the whole point |
 | Variables | a variable has a name and a value | optional | 10 | yes — they change the values |
 | Assignment & Scope | `=` replaces, `+=` updates; a local variable forgets | session 3 | 10 | no — predict-then-press on the projector |
-| Functions (the robot) | call, define, if, arguments, parameters, return values, loops | session 3 onwards | as long as it takes | yes — a puzzle race |
+| Functions (the robot) | call, define, if, arguments, parameters | session 3 onwards | as long as it takes | yes — a puzzle race |
 
 ---
 
@@ -25,7 +25,7 @@ the card, five minutes, you circulate). Say which part you are in.
 | `concepts_1_teacher/` | Complete, with the robot solutions. Yours. |
 | `concepts_1_student/` + `.zip` | Same project. Robot levels empty, no solutions. Copy to the lab machines. |
 | `FIRST_STEPS_CARD` | **Print one per student** (session 2). |
-| `FUNCTIONS_CARD` | **Print one per student.** The robot's functions and the 33 levels. |
+| `FUNCTIONS_CARD` | **Print one per student.** The robot's functions and the 24 levels. |
 
 Open it: Godot → Import → the folder. F5 gives the menu. Each scene also runs on its own
 with F6 while it is open. **ESC** returns to the menu from any scene. Every key in these
@@ -220,7 +220,7 @@ had to go at the top of the file — this is why."*
 
 ## 4. Functions — the robot  *(session 3 onwards)*
 
-`functions/`. 33 levels. Each level is its own scene, `level_XX/level_XX.tscn`, with the
+`functions/`. 24 levels. Each level is its own scene, `level_XX/level_XX.tscn`, with the
 board laid out as real nodes so students can **see the level in the editor and plan
 before they run**. The robot's script is `level_XX_robot.gd`, on the `Robot` node. They
 write inside `run()`, press **F6**, and watch the replay.
@@ -246,18 +246,17 @@ way."* That file is the whole robot vocabulary; the engine behind it is
 `robot_engine.gd`, which they never need.
 
 The first level of each new idea starts with that idea half written in the file (levels 7,
-16, 19, 25, 28). Level 1 starts with one `forward()`. Every other level starts with `pass`.
-The painting levels (10–12, 32) also have `var paint_colour = Color.SKY_BLUE` — a
+16, 19). Level 1 starts with one `forward()`. Every other level starts with `pass`.
+The painting levels (10–12, 23) also have `var paint_colour = Color.SKY_BLUE` — a
 variable they can change.
 
 From the menu, Functions opens a chooser page for projecting a level. In class the
 students open the scene from the FileSystem panel, look at it, click the script icon next
 to `Robot`, and write.
 
-The engine runs the program instantly against a model and then replays it slowly. That
-means an infinite loop that never asks the robot a question, like `while true: pass`,
-really does hang Godot. `while` is cycle 2; if it comes up, the fix is Escape and a
-loop whose condition asks the robot.
+The engine runs the program instantly against a model and then replays it slowly.
+There are no loops in Concepts 1 — return values and loops are the robot levels in
+**Concepts 2**.
 
 ### Controls in the running scene
 
@@ -300,14 +299,11 @@ own; the card lists them all. Fewest lines wins each level.
 | 13–15 | Arguments | `pass` | *"the 5 is something you give the function."* | 13: `forward(5)`, `turn_right()`, `forward(2)` |
 | 16–18 | If | 16: `forward(3)` and an empty `if`. 17–18: `pass` | Two maps each, picked at random on SPACE. **Show the wrong answer first:** a turn without the `if` works half the time. *"The only program that always works is one that asks."* 17 turns **right** | `forward(n)`, `if is_wall_ahead():` turn, `forward(n)` |
 | 19–21 | Parameters | 19: `zig(width)` half written. 20–21: `pass` | *"`width` is the name for whatever comes in."* The walls only allow the exact widths | 19: `zig(2) zig(4) zig(3)`; 20: `up(2) up(3) up(1)`; 21: `zig(3) zig(1) zig(5)` |
-| 22–24 | Return values | `pass` | `coins_collected()` and `steps_taken()` **give back** a number; `say()` shows it. In `robot.gd` they have `return` | `say(coins_collected())`, `say(steps_taken())` |
-| 25–27 | For loops | 25: `for i in range(8):` with `forward()` inside | 26 puts `step_up()` in the loop; 27 is the coin square with `side()` | `for i in range(n):` … |
-| 28–30 | While loops | 28: `while not is_wall_ahead():` with `pass` | three maps each, random on SPACE. 29 needs two loops and a turn | `while not is_wall_ahead(): forward()` |
-| 31–33 | ★ Bonus | `pass` | nothing new — functions, parameters, loops | Spiral 7 lines · Initial 21 for a T · Comb 12 |
+| 22–24 | ★ Bonus | `pass` | nothing new — functions and parameters | Spiral 9 lines · Initial (T) · Comb 15 |
 
 The `if` at level 16 is the same shape they use in the Clicker: `if clicks == 10:`.
 
-All 33 answers are in `solutions/level_XX.gd`. `robot_selftest.gd` checks every one on
+All 24 answers are in `solutions/level_XX.gd`. `robot_selftest.gd` checks every one on
 every map.
 
 ### What breaks

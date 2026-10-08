@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- points EAST (to the right) -->
+  <polygon points="16,18 58,18 88,48 58,78 16,78" fill="#8fd3ff" stroke="#1d3d5c" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="10" y="26" width="10" height="44" rx="3" fill="#1d3d5c"/>
+  <circle cx="44" cy="38" r="6" fill="#1d3d5c"/>
+  <circle cx="44" cy="58" r="6" fill="#1d3d5c"/>
+  <circle cx="46" cy="36" r="2" fill="#ffffff"/>
+  <circle cx="46" cy="56" r="2" fill="#ffffff"/>
+  <rect x="62" y="44" width="14" height="8" rx="4" fill="#1d3d5c"/>
+</svg>

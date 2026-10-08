@@ -29,10 +29,7 @@ to see where these functions are written.
 | `turn_right()` | turn right |
 | `paint()` | paint the cell it is on |
 | `pick_up()` | pick up a coin |
-| `say("hi")` | speech bubble |
-| `is_wall_ahead()` | gives back **true** or **false** |
-| `coins_collected()` | gives back **a number** |
-| `steps_taken()` | gives back **a number** |
+| `is_wall_ahead()` | is there a wall? **true** or **false** |
 
 ---
 
@@ -79,10 +76,7 @@ Fewest lines wins — the bar at the bottom counts them.
 | ☐ 13  ☐ 14  ☐ 15 | Arguments | `forward(5)` |
 | ☐ 16  ☐ 17  ☐ 18 | If | `if is_wall_ahead():` — press SPACE a few times |
 | ☐ 19  ☐ 20  ☐ 21 | Parameters | `func zig(width):` |
-| ☐ 22  ☐ 23  ☐ 24 | Return values | `say(coins_collected())` |
-| ☐ 25  ☐ 26  ☐ 27 | For loops | `for i in range(8):` |
-| ☐ 28  ☐ 29  ☐ 30 | While loops | `while not is_wall_ahead():` |
-| ☐ 31  ☐ 32  ☐ 33 | ★ Bonus | Spiral · Your initial · Comb |
+| ☐ 22  ☐ 23  ☐ 24 | ★ Bonus | Spiral · Your initial · Comb |
 
 ---
 

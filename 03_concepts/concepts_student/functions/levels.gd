@@ -51,23 +51,7 @@ const LEVELS: Array[Dictionary] = [
 		"############",
 		"############" ] },
 
-	{ "name": "6 · Parameters", "goal": "Three zigzags: 2 wide, 4 wide, 3 wide. Write zig(width).", "map": [
-		"############",
-		"#S..########",
-		"###.....####",
-		"#######....#",
-		"##########*#",
-		"############" ] },
-
-	{ "name": "7 · Return values", "goal": "Pick up all four coins, then say how many you have.", "map": [
-		"############",
-		"############",
-		"#Soooo*#####",
-		"############",
-		"############",
-		"############" ] },
-
-	{ "name": "8 · Return values in a condition", "goal": "Reach the star. Sometimes there is a wall. Ask before you turn.", "maps": [
+	{ "name": "6 · Asking with if", "goal": "Reach the star. Sometimes there is a wall. Ask before you turn.", "maps": [
 		[ "############",
 		  "############",
 		  "############",
@@ -80,6 +64,22 @@ const LEVELS: Array[Dictionary] = [
 		  "#S...#######",
 		  "############",
 		  "############" ] ] },
+
+	{ "name": "7 · Parameters", "goal": "Three zigzags: 2 wide, 4 wide, 3 wide. Write zig(width).", "map": [
+		"############",
+		"#S..########",
+		"###.....####",
+		"#######....#",
+		"##########*#",
+		"############" ] },
+
+	{ "name": "8 · Return values", "goal": "Pick up all four coins, then say how many you have.", "map": [
+		"############",
+		"############",
+		"#Soooo*#####",
+		"############",
+		"############",
+		"############" ] },
 
 	{ "name": "9 · For loops", "goal": "Collect every coin around the square and come home.", "map": [
 		"....@oooo...",

@@ -74,20 +74,20 @@ func check_solutions() -> void:
 			robot.free()
 
 
-# A hard-coded turn on level 8 must work on one variant and crash on the other,
+# A hard-coded turn on level 6 must work on one variant and crash on the other,
 # and the crash / runaway rules must hold.
 func check_rules() -> void:
 	var results := []
 	for v in range(2):
 		var robot := HardCodedTurn.new()
-		robot.load_level(8, v)
+		robot.load_level(6, v)
 		robot.run()
 		results.append(robot.model.is_complete())
 		robot.free()
 	if results != [false, true]:
-		fail("level 8 hard-coded turn_left should fail variant A and pass variant B, got %s" % [results])
+		fail("level 6 hard-coded turn_left should fail variant A and pass variant B, got %s" % [results])
 	else:
-		print("level 8: hard-coded turn_left fails variant A, passes variant B (as intended)")
+		print("level 6: hard-coded turn_left fails variant A, passes variant B (as intended)")
 
 	var m := RobotModel.new()
 	m.load_map(RobotLevels.maps_for(1)[0])
@@ -119,7 +119,7 @@ func check_rules() -> void:
 	print("runaway rule: overflow after %d events, questions end loops" % RobotModel.MAX_EVENTS)
 
 	var s := RobotModel.new()
-	s.load_map(RobotLevels.maps_for(7)[0])
+	s.load_map(RobotLevels.maps_for(8)[0])
 	s.pick_up()
 	if s.trace.back()["ok"] != false or s.coins_collected() != 0:
 		fail("pick_up on an empty cell should record ok=false")

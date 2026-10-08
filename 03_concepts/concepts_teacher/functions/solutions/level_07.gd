@@ -4,13 +4,13 @@ var level = 7
 
 
 func run():
+	zig(2)
+	zig(4)
+	zig(3)
+
+
+func zig(width):
+	forward(width)
+	turn_right()
 	forward()
-	pick_up()
-	forward()
-	pick_up()
-	forward()
-	pick_up()
-	forward()
-	pick_up()
-	forward()
-	say(coins_collected())
+	turn_left()

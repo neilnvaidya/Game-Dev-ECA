@@ -4,8 +4,6 @@ var level = 6
 
 
 func run():
-	zig(2)
-
-
-func zig(width):
-	forward(width)
+	forward(3)
+	if is_wall_ahead():
+		pass

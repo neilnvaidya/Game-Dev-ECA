@@ -1,8 +1,9 @@
-# Session 3 — The Tree, Nodes, and Whack-a-Mole
+# Whack-a-Mole — after the Clicker
 
 
-> **Session numbers moved on 2026-09-18** when the First Steps lab became session 2.
-> This game is now **session 3**. The folder and file names keep their old suffixes on purpose — don't rename them.
+> **Session numbers moved** (First Steps became session 2; the Clicker took session 3).
+> This game comes after the Clicker and the puppet / moving-square session. Folder and
+> file names keep their old suffixes on purpose — don't rename them.
 
 **Game Dev ECA · Godot 4.7 · Primary 5–6 · ~90 minutes**
 
@@ -34,24 +35,20 @@ eleven lines of code. Everything else this term stands on it.
 
 ## Running order
 
-The concepts come first this session, so the game gets about an hour:
+Comes after the Clicker. Students already know nodes, signals, `var`, `+=`, `.text`,
+`.position` and `if` — so this is mostly putting them together.
 
 | Time | What |
 |---|---|
-| 0–10 | **Assignment & Scope** (concepts, projector). Finish on the `R` key: `count` forgets, `score` remembers. |
-| 10–25 | **Robot levels 1 and 2** (concepts). Calling functions: `forward()`, `turn_right()`. |
-| 25–30 | Demo the finished mole game on the projector. Two students race for high score. |
-| 30–40 | They build the tree from the card. |
-| 40–50 | Attach script, connect the two signals. |
-| 50–65 | The four code steps, one at a time, running after each. |
-| 65–90 | **Make it yours.** |
-
-The tree warm-up below is optional now. Use it only if time allows, and call it the
-"ColorRect person", not a robot, so it doesn't get mixed up with the robot levels.
+| 0–10 | Demo the finished mole game on the projector. Two students race for high score. |
+| 10–20 | They build the tree from the card. |
+| 20–30 | Attach script, connect the two signals. |
+| 30–50 | The four code steps, one at a time, running after each. |
+| 50–90 | **Make it yours.** |
 
 ---
 
-## The tree warm-up (optional, 10 min, no code)
+## The tree warm-up (optional — skip if they did the puppet)
 
 Open a throwaway scene. `Node2D` root, then add `ColorRect` children — body, head, two arms.
 Ugly is fine. Then add one small `ColorRect` **parented to the head** as a hat.
@@ -106,8 +103,8 @@ first time they meet `print` — which is the debugging tool they'll use all yea
 **Step 2** is one line and turns it into an actual game. Expect noise. Let it happen.
 
 **Step 3** adds the score. `var score = 0` goes at the **top** of the file, not inside a
-function — this trips people up. Point back to Assignment & Scope from the start of the
-lesson: *"Remember `count` always printing 1? Inside a function it's forgotten. `score`
+function — this trips people up. Point back to Assignment & Scope and the Clicker's
+`var clicks`: *"Remember `count` always printing 1? Inside a function it's forgotten. `score`
 lives at the top so it remembers."*
 
 **Step 4** adds the clock. Two things to flag:
@@ -180,8 +177,10 @@ how to build" into "any game I can think of."
 |---|---|---|
 | 1 | Pong paddles | keyboard input, `move_and_slide` |
 | 2 | First Steps | the editor, a variable, `print`, errors |
-| **3** | **Assignment & Scope, robot 1–2, Whack-a-mole** | **`+=`, scope, calling functions, the tree, signals, `Timer`** |
-| 4 | Catcher I | defining a function, `delta`, `Area2D` collision |
-| 5 | Catcher II | parameters, **instancing**, `queue_free()` |
-| 6 | Catcher III | return values, conditionals, game over |
-| 7+ | Space Invaders | loops and arrays |
+| 3 | Assignment & Scope, robot 1–6, Clicker | `+=`, scope, functions, `if`, nodes, `.text`, signals |
+| 4 | Puppet, moving the square | the tree, `_process`, `.position` |
+| **5** | **Whack-a-mole** | **`Timer`, random position, putting it together** |
+| 6 | Catcher I | defining a function, `delta`, `Area2D` collision |
+| 7 | Catcher II | parameters, **instancing**, `queue_free()` |
+| 8 | Catcher III | return values, conditionals, game over |
+| 9+ | Space Invaders | loops and arrays |

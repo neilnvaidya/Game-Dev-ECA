@@ -15,7 +15,7 @@ the card, five minutes, you circulate). Say which part you are in.
 | First Steps | open a script, change a number, run, read the red text | session 2 | 30 | yes — this is the whole point |
 | Variables & Types | a variable has a name and a value | session 3 | 10 | yes — they change the six values |
 | Assignment & Scope | `=` replaces, `+=` updates; a local variable forgets | session 3 | 15 | no — predict-then-press on the projector |
-| Functions (the robot) | define, call, parameters, return values, loops | sessions 4, 5, 6, 7 | 25 / 20 / 15 / 5 | yes — a puzzle race |
+| Functions (the robot) | call, define, if, arguments, parameters, return values, loops | session 3 onwards | 30, then as needed | yes — a puzzle race |
 | Return Values | a function hands an answer back | session 6 | 15 | yes — make the table go green |
 | Loops & Arrays | a loop repeats, an array is a list | session 7 | 20 | no, then yes for the last five minutes |
 
@@ -222,7 +222,7 @@ had to go at the top of the file — this is why."*
 
 ---
 
-## 3. Functions — the robot  *(sessions 4, 5, 6, 7)*
+## 3. Functions — the robot  *(session 3 onwards)*
 
 `functions/`. Ten levels. Each level is its own scene, `level_XX/level_XX.tscn`, with the
 board laid out as real nodes so students can **see the level in the editor and plan
@@ -249,11 +249,11 @@ already wrote these functions. You call them. At level 3 you write your own, the
 way."* That file is the whole robot vocabulary; the engine behind it is
 `robot_engine.gd`, which they never need.
 
-Levels 3 and 6 start with the new idea already in the file, half written — `step_up()`
-defined with its first two lines and called once; `zig(width)` defined with `forward(width)`
-and called once with `zig(2)`. They finish the function and add the other calls. Level 1
-starts with one `forward()`; every other level starts with `pass`. Levels 4 and 12 also
-have `var paint_colour = Color.SKY_BLUE` — a variable they can change.
+Levels 3, 6 and 7 start with the new idea already in the file, half written:
+`step_up()` defined with its first two lines and called once; `forward(3)` then an `if
+is_wall_ahead():` with `pass` inside; `zig(width)` defined with `forward(width)` and
+called once. Level 1 starts with one `forward()`; every other level starts with `pass`.
+Levels 4 and 12 also have `var paint_colour = Color.SKY_BLUE` — a variable they can change.
 
 From the menu, Functions opens a chooser page for projecting a level. In class the
 students open the scene from the FileSystem panel, look at it, click the script icon next
@@ -287,31 +287,31 @@ Two file guards: writing `_ready()`, `_process()` or `_physics_process()` in the
 script shows *"Only write run() and your own functions in this file."*; deleting `run()`
 shows *"I can't find func run():"*.
 
-### Session 4 — levels 1 to 4 as a race  *(25 minutes)*
+### Session 3 — levels 1 to 6  *(about 30 minutes)*
 
-Fewest lines wins each level. Board: a column per level, names and line counts.
+Most will reach level 6. The quick ones carry on through 7–13 on their own; the card
+lists them all. Fewest lines wins each level.
 
-| Level | Idea | Watch for | Solution shape |
+| Level | Idea | Watch for | Answer |
 |---|---|---|---|
-| 1 Sequence | statements run in order | `forward` without brackets | `forward()` ×3 (4 lines with `func run():`) |
-| 2 Turning | sequence plus turns | `turn_right` when they mean left — the robot's nose shows which way it faces | 6 lines |
-| 3 Defining a function | **define once, call three times** | The file starts with `step_up()` half written and called once. Run it first: the robot does half a step. Finish the function (`turn_right()`, `forward()`), then call it three times. Ask: how many lines would it be without the function? (12 vs 10.) | `func step_up():` … then `step_up()` ×3 |
-| 4 Painting | a function as a reusable procedure | anything they like; the L is a suggestion | `func letter_l():` with `paint()`, then walk |
+| 1 Sequence | statements run in order | `forward` without brackets | `forward()` ×3 |
+| 2 Turning | sequence plus turns | `turn_left` when they mean right — look at the robot's nose | `forward()` ×3, `turn_right()`, `forward()` ×2 |
+| 3 Your own function | **define once, call three times** | The file starts with `step_up()` half written. Run it: half a step. Finish it, then call it three times. | `func step_up():` … then `step_up()` ×3 |
+| 4 Painting | more practice making a function | anything they like; the L is a suggestion | `func letter_l():` with `paint()`, then walk |
+| 5 Arguments | giving a value **to** a function | `forward(5)` — *"the 5 is an argument."* | `forward(5)`, `turn_right()`, `forward(2)` |
+| 6 If | asking before acting | The file starts with `forward(3)` and an empty `if`. **Show the wrong answer first:** `turn_left()` without the `if` works half the time — press SPACE five times. *"The only program that always works is one that asks."* | `forward(3)`, `if is_wall_ahead(): turn_left()`, `forward(2)` |
 
 *Worth saying at level 3:* *"You just made a new word. That is all a function is. Godot
 has `forward()`. You have `step_up()`."*
 
-### Sessions 5 and 6 — levels 5 to 8  *(20 min, then 15)*
+The `if` here is the same shape they use in the Clicker straight after: `if clicks == 10:`.
 
-Levels 5 and 6 (arguments, parameters) go with Catcher II in session 5; levels 7 and 8
-(return values) with Catcher III in session 6.
+### Later sessions — levels 7 to 10
 
-| Level | Idea | Watch for | Solution shape |
+| Level | Idea | Watch for | Answer |
 |---|---|---|---|
-| 5 Arguments | passing a value **to** a function | `forward(5)` — *"the 5 is an argument. The function takes it and uses it."* | 4 lines |
-| 6 Parameters | **defining** a function that takes a value | `func zig(width):` is already in the file — *"`width` is the parameter: the name for whatever comes in."* The three widths are 2, 4, 3 and the walls only allow exactly those. | `zig(2) zig(4) zig(3)` |
-| 7 Return values | a function that **gives back** a value | `coins_collected()` hands back a number; `say(...)` shows it. Open `robot.gd`: the functions that give something back are the ones with `return` in them. | `pick_up()` ×4, `say(coins_collected())` |
-| 8 Return values in a condition | a `bool` return value inside an `if` | **Show the wrong answer first:** `forward(3)`, `turn_left()`, `forward(2)`. It works half the time. Press SPACE five times. Then `if is_wall_ahead(): turn_left()`. *"The only program that always works is one that asks."* | 5 lines |
+| 7 Parameters | **making** a function that takes a value | `func zig(width):` is already in the file — *"`width` is the name for whatever comes in."* The walls only allow widths 2, 4, 3. | `zig(2) zig(4) zig(3)` |
+| 8 Return values | a function that **gives back** a value | `coins_collected()` hands back a number; `say(...)` shows it. In `robot.gd`, the functions that give something back have `return`. | `pick_up()` ×4, `say(coins_collected())` |
 
 ### Bonus levels 11–13 and the golf rules  *(any session, for whoever is ahead)*
 
@@ -328,10 +328,10 @@ need nothing new — only functions, parameters and (if they want) the loop from
 Beat the teacher's count on any level and it goes on the board. The counts above are
 the ones to beat; there is room on 11 and 12.
 
-Level 8's two maps and level 10's three are picked at random on every SPACE, so a
+Level 6's two maps and level 10's three are picked at random on every SPACE, so a
 hard-coded solution "works sometimes" — that is deliberate.
 
-### Session 7 — level 9  *(5 minutes)*
+### Level 9 and 10
 
 `for i in range(4): side()` where `side()` walks and picks up four coins then turns.
 Fifteen coins around a square; the robot ends where it started, on the star. Level 10
@@ -347,7 +347,7 @@ Fifteen coins around a square; the robot ends where it started, on the star. Lev
 | Nothing happens, bar says write your program | `run()` still says `pass`, or code is not indented under it | Tab |
 | `Nonexistent function 'foward'` | Spelling | Read the red text: it quotes the name. Compare with `robot.gd` |
 | `Too few arguments for "zig()" call` | Defined `zig(width)` and called `zig()` | Give it a number |
-| Level 8 works, then doesn't | Hard-coded turn | Ask the robot |
+| Level 6 works, then doesn't | Hard-coded turn | Ask the robot with `if` |
 | Replay too slow / fast | | `-` / `+`, or set `DEFAULT_STEP_TIME` in `robot_engine.gd` |
 
 The `solutions/` folder has a finished `run()` for every level. Paste one over
@@ -475,7 +475,7 @@ thirty seconds on the projector at the end. That is the reward.
 - [ ] Each scene also runs alone with F6
 - [ ] Variables & Types: font and spacing of the right panel at projector distance
 - [ ] Assignment & Scope: every key in the table does what it says; the pulse on change; long names shrink rather than clip
-- [ ] Functions: level 1 replay is readable at default speed; a crash animates and stops; level 8 varies on SPACE; the status bar text fits
+- [ ] Functions: level 1 replay is readable at default speed; a crash animates and stops; level 6 varies on SPACE; the status bar text fits
 - [ ] Functions: each `level_XX.tscn` looks right in the 2D view; walls read darker than floor
 - [ ] Return Values: green with the teacher file, all red with the student stub, `not defined` when a function is deleted
 - [ ] Loops & Arrays: colours of the boxes distinct; wrapping when `how_many` is large

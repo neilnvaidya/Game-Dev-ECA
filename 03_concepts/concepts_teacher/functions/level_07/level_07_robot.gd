@@ -4,4 +4,8 @@ var level = 7
 
 
 func run():
-	pass
+	zig(2)
+
+
+func zig(width):
+	forward(width)

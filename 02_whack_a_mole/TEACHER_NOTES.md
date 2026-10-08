@@ -1,4 +1,4 @@
-# Session 2 — The Tree, Nodes, and Whack-a-Mole
+# Session 3 — The Tree, Nodes, and Whack-a-Mole
 
 
 > **Session numbers moved on 2026-09-18** when the First Steps lab became session 2.
@@ -34,18 +34,24 @@ eleven lines of code. Everything else this term stands on it.
 
 ## Running order
 
+The concepts come first this session, so the game gets about an hour:
+
 | Time | What |
 |---|---|
-| 0–10 | Demo the finished mole game on the projector. Two students race for high score. |
-| 10–25 | **The robot warm-up** (below). No code. |
-| 25–35 | They build the tree from the card. |
-| 35–45 | Attach script, connect the two signals. |
-| 45–60 | The four code steps, one at a time, running after each. |
-| 60–90 | **Make it yours.** |
+| 0–10 | **Assignment & Scope** (concepts, projector). Finish on the `R` key: `count` forgets, `score` remembers. |
+| 10–25 | **Robot levels 1 and 2** (concepts). Calling functions: `forward()`, `turn_right()`. |
+| 25–30 | Demo the finished mole game on the projector. Two students race for high score. |
+| 30–40 | They build the tree from the card. |
+| 40–50 | Attach script, connect the two signals. |
+| 50–65 | The four code steps, one at a time, running after each. |
+| 65–90 | **Make it yours.** |
+
+The tree warm-up below is optional now. Use it only if time allows, and call it the
+"ColorRect person", not a robot, so it doesn't get mixed up with the robot levels.
 
 ---
 
-## The robot warm-up (15 min, no code)
+## The tree warm-up (optional, 10 min, no code)
 
 Open a throwaway scene. `Node2D` root, then add `ColorRect` children — body, head, two arms.
 Ugly is fine. Then add one small `ColorRect` **parented to the head** as a hat.
@@ -75,6 +81,11 @@ added five nodes before it mattered.
 
 ## Connecting a signal (do this slowly on the projector)
 
+> Godot 4.7 may write `func _on_mole_pressed() -> void:` when it connects a signal. We
+> don't write types this term. Either tell them to delete `-> void` (the card says so), or
+> turn it off on each machine: **Editor → Editor Settings → Text Editor → Completion →
+> Add Type Hints** off. Check on a lab machine before the session.
+
 Select `Mole` → **Node** tab, top right next to Inspector → double-click **pressed** → pick `Main` → **Connect**.
 
 Godot writes `func _on_mole_pressed():` into the script for you, and puts a small green
@@ -95,8 +106,9 @@ first time they meet `print` — which is the debugging tool they'll use all yea
 **Step 2** is one line and turns it into an actual game. Expect noise. Let it happen.
 
 **Step 3** adds the score. `var score = 0` goes at the **top** of the file, not inside a
-function — this trips people up. Worth a sentence: *"Anything inside a function is
-forgotten when the function ends. `score` has to live outside so it remembers."*
+function — this trips people up. Point back to Assignment & Scope from the start of the
+lesson: *"Remember `count` always printing 1? Inside a function it's forgotten. `score`
+lives at the top so it remembers."*
 
 **Step 4** adds the clock. Two things to flag:
 
@@ -157,7 +169,7 @@ This one is worth steering the confident students towards — it's the first tim
 
 > *"There's only ever one mole. Next week we make them come from nowhere."*
 
-That limitation is the hook for sessions 3–5, where instancing turns "a game I was shown
+That limitation is the hook for sessions 4–6, where instancing turns "a game I was shown
 how to build" into "any game I can think of."
 
 ---
@@ -167,8 +179,9 @@ how to build" into "any game I can think of."
 | Session | Focus | New idea |
 |---|---|---|
 | 1 | Pong paddles | keyboard input, `move_and_slide` |
-| **2** | **Whack-a-mole** | **the tree, nodes, signals, variables, `Timer`** |
-| 3 | Catcher — moving and catching | `delta`, `Area2D` collision |
-| 4 | Catcher — many falling things | **instancing**, `queue_free()` |
-| 5 | Catcher — lives, difficulty, game over | game state, restart |
-| 6+ | Back into Pong's `ball.gd` and `main.gd` | vectors and bounce — now easy, because signals and `delta` are old news |
+| 2 | First Steps | the editor, a variable, `print`, errors |
+| **3** | **Assignment & Scope, robot 1–2, Whack-a-mole** | **`+=`, scope, calling functions, the tree, signals, `Timer`** |
+| 4 | Catcher I | defining a function, `delta`, `Area2D` collision |
+| 5 | Catcher II | parameters, **instancing**, `queue_free()` |
+| 6 | Catcher III | return values, conditionals, game over |
+| 7+ | Space Invaders | loops and arrays |

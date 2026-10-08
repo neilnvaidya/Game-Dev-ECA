@@ -56,6 +56,9 @@ Do the same for **GameTimer** → **timeout** → **Main** → **Connect**.
 
 Godot writes the empty functions into your script for you. A little green icon appears next to `Mole` and `GameTimer` in the tree.
 
+If Godot writes `-> void` after the brackets, like `func _on_mole_pressed() -> void:`, delete
+the `-> void`. Your code should look like this card.
+
 ---
 
 ## 5. The code — four steps. Run it after every single one.
@@ -149,7 +152,7 @@ My best score: __________
 4. Make the mole worth 5 points instead of 1
 5. Change the background colour: **Project → Project Settings → Rendering → Environment → Default Clear Color**
 6. Add a second mole (you'll need a second signal, and a second `_on_..._pressed` function)
-7. Restart with the R key:
+7. Restart with SPACE:
 
 ```gdscript
 func _input(event):

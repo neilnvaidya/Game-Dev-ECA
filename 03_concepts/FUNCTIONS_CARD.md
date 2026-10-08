@@ -2,7 +2,7 @@
 
 Name: ______________________
 
-Open **functions/level_01/level_01.tscn**. **Look at the level.** Plan the route.
+Open **functions/level_01/level_01.tscn** (level 2 is **level_02**, and so on). **Look at the level.** Plan the route.
 Click the script icon next to **Robot**. Write inside `run()`. Press **F6**.
 
 ```gdscript
@@ -32,6 +32,7 @@ to see where these functions are written.
 | `say("hi")` | speech bubble |
 | `is_wall_ahead()` | gives back **true** or **false** |
 | `coins_collected()` | gives back **a number** |
+| `steps_taken()` | gives back **a number** |
 
 ---
 
@@ -66,21 +67,22 @@ The robot only turns if there is a wall.
 
 ## The levels
 
-Fewest lines wins. The bar at the bottom counts them.
+Each idea has one new level, then two practice levels. Tick each one you finish.
+Fewest lines wins — the bar at the bottom counts them.
 
-- [ ] **1 · Sequence** — reach the star.
-- [ ] **2 · Turning** — reach the star. You need to turn.
-- [ ] **3 · Your own function** — three steps up. Finish `step_up()`, then use it three times.
-- [ ] **4 · Painting** — paint a letter L with `paint()`, then reach the star. Put the L in its own function.
-- [ ] **5 · Arguments** — `forward(5)` is one line.
-- [ ] **6 · If** — sometimes there is a wall, sometimes not. Press SPACE a few times. Use an `if`.
-- [ ] **7 · Parameters** — three zigzags: 2 wide, 4 wide, 3 wide. Finish `zig(width)`.
-- [ ] **8 · Return values** — pick up all four coins, then `say(coins_collected())`.
-- [ ] **9 · For loops** — coins all round a square. `for i in range(4):`
-- [ ] **10 · While loops** — you don't know how far the star is. `while not is_wall_ahead():`
-- [ ] **11 ★ Spiral** — write `leg(length)`.
-- [ ] **12 ★ Your initial** — paint your initial, then reach the star.
-- [ ] **13 ★ Comb** — write `tooth()`, use it five times.
+| Levels | Idea | What's new |
+|---|---|---|
+| ☐ 1  ☐ 2  ☐ 3 | Sequence | `forward()` |
+| ☐ 4  ☐ 5  ☐ 6 | Turning | `turn_left()` `turn_right()` |
+| ☐ 7  ☐ 8  ☐ 9 | Your own function | `func step_up():` |
+| ☐ 10  ☐ 11  ☐ 12 | Painting | `paint()` inside your function |
+| ☐ 13  ☐ 14  ☐ 15 | Arguments | `forward(5)` |
+| ☐ 16  ☐ 17  ☐ 18 | If | `if is_wall_ahead():` — press SPACE a few times |
+| ☐ 19  ☐ 20  ☐ 21 | Parameters | `func zig(width):` |
+| ☐ 22  ☐ 23  ☐ 24 | Return values | `say(coins_collected())` |
+| ☐ 25  ☐ 26  ☐ 27 | For loops | `for i in range(8):` |
+| ☐ 28  ☐ 29  ☐ 30 | While loops | `while not is_wall_ahead():` |
+| ☐ 31  ☐ 32  ☐ 33 | ★ Bonus | Spiral · Your initial · Comb |
 
 ---
 
@@ -92,5 +94,5 @@ Fewest lines wins. The bar at the bottom counts them.
 | `Nonexistent function 'foward'` | Check the spelling |
 | `Too few arguments for "zig()"` | `zig()` needs a number: `zig(4)` |
 | `Expected ":"` | `func` and `if` lines end with `:` |
-| `Write your program inside run(), then press SPACE.` | Delete `pass` and write your code |
+| `Write your code in run(), then press SPACE.` | Delete `pass` and write your code |
 | `Only write run() and your own functions in this file.` | Delete `_process` or `_ready` |

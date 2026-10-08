@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://functions/levels_menu.gd" id="1_menu"]
+
+[node name="LevelsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 1152.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 40
+text = "Functions"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 80.0
+offset_right = 1152.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_font_sizes/font_size = 18
+text = "Each level is its own script: functions/level_XX/level_XX_robot.gd.  Open it and press F6, or pick one here.  ESC goes back."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 124.0
+offset_right = 1086.0
+offset_bottom = 630.0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 3

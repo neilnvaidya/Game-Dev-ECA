@@ -7,7 +7,7 @@ var square_colour = Color.ORANGE
 # _ready runs once, when the scene starts.
 func _ready():
 	$Square.color = square_colour
-	# print("hello")
+	print("hello")
 
 
 # _process runs every frame, about 60 times a second.

@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Game Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a projector-first "editor" — game screen on the left, the running script on the right, the engine loop across the top. Single dark look on purpose (it's a game screen). */
+:root {
+  --bg: #12141c;
+  --panel: #1b1f2b;
+  --panel-2: #232838;
+  --line: #2f3548;
+  --fg: #e9ecf3;
+  --muted: #8d95aa;
+  --ready: #ffb547;     /* _ready: runs once */
+  --process: #4fd6c8;   /* _process: every frame */
+  --draw: #f4f6fb;
+  --kw: #ff7aa8;
+  --str: #b6e38a;
+  --num: #9ab8ff;
+  --node: #8fd3ff;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 28px;
+}
+.wrap { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 24px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3.4vw, 44px); line-height: 1; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 .r { color: var(--ready); } h1 .p { color: var(--process); }
+.keys { color: var(--muted); font-size: 14px; }
+kbd { font-family: var(--font-code); font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: var(--fg); }
+
+/* scenarios */
+.scenarios { display: flex; flex-wrap: wrap; gap: 8px; }
+.scn { font: inherit; font-size: 15px; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.scn b { font-family: var(--font-code); color: var(--muted); margin-right: 6px; font-weight: 600; }
+.scn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.scn[aria-pressed="true"] b { color: var(--bg); }
+.scn:focus-visible, button:focus-visible { outline: 3px solid var(--process); outline-offset: 2px; }
+.ask { margin: 0; font-size: clamp(17px, 1.6vw, 21px); }
+.ask strong { font-family: var(--font-display); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; margin-right: 8px; }
+
+/* engine loop + controls */
+.engine { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.loop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--font-code); font-size: 15px; }
+.st { border: 2px solid var(--line); border-radius: 8px; padding: 6px 11px; color: var(--muted); transition: background .12s, color .12s, border-color .12s; white-space: nowrap; }
+.st small { display: block; font-family: var(--font-body); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.arrow { color: var(--muted); }
+.forever { display: flex; align-items: center; gap: 8px; border: 2px dashed var(--line); border-radius: 12px; padding: 6px 10px; position: relative; }
+.forever::after { content: "↻ forever, about 60 times a second"; position: absolute; top: -11px; left: 12px; background: var(--panel); padding: 0 6px; font-family: var(--font-body); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.st.on[data-s="load"] { border-color: var(--muted); color: var(--fg); background: var(--panel-2); }
+.st.on[data-s="ready"] { border-color: var(--ready); color: #1a1205; background: var(--ready); }
+.st.on[data-s="process"] { border-color: var(--process); color: #031512; background: var(--process); }
+.st.on[data-s="draw"] { border-color: var(--draw); color: var(--bg); background: var(--draw); }
+.st.on small { color: inherit; }
+.status { grid-column: 1 / -1; margin: 0; font-size: 16px; min-height: 1.45em; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: end; }
+.btn { font: inherit; font-size: 15px; font-weight: 700; color: var(--fg); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.btn.primary { background: var(--process); color: #031512; border-color: var(--process); min-width: 92px; }
+.speed { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.speed button { font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 0; padding: 8px 11px; cursor: pointer; border-right: 1px solid var(--line); }
+.speed button:last-child { border-right: 0; }
+.speed button[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 700; }
+
+/* main grid */
+.main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; }
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel-title { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px; }
+
+.screen { position: relative; aspect-ratio: 5 / 2; max-width: 100%; background: #0b0c11; border: 3px solid #000; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.screen.flash { box-shadow: 0 0 0 3px var(--draw); }
+.screen .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 10% 25%; opacity: .35; }
+.sq { position: absolute; width: 8%; aspect-ratio: 1; top: 50%; translate: 0 -50%; background: var(--process); border-radius: 4px; }
+.timelabel { position: absolute; top: 12%; right: 4%; font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 3.2vw, 46px); }
+.nothing { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 16px; }
+.xread { position: absolute; left: 10px; bottom: 8px; font-family: var(--font-code); font-size: 13px; color: var(--muted); }
+
+.film { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.cell { background: #0b0c11; border: 1px solid var(--line); border-radius: 4px; aspect-ratio: 5 / 2; position: relative; overflow: hidden; }
+.cell .sq { width: 10%; border-radius: 2px; }
+.cell .timelabel { font-size: clamp(10px, 1vw, 14px); }
+.cell span { position: absolute; left: 4px; top: 2px; font-family: var(--font-code); font-size: 10px; color: var(--muted); }
+
+.counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.count { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.count .n { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.count .k { font-family: var(--font-code); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.count.r .n { color: var(--ready); } .count.p .n { color: var(--process); }
+
+.code { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 0; overflow-x: auto; }
+.code .file { padding: 0 14px 8px; font-family: var(--font-code); font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.ln { display: grid; grid-template-columns: 2.6em 1fr; font-family: var(--font-code); font-size: clamp(15px, 1.45vw, 20px); line-height: 1.6; white-space: pre; tab-size: 4; border-left: 5px solid transparent; }
+.ln .no { color: #555d74; text-align: right; padding-right: 14px; user-select: none; }
+.ln.hi { background: var(--panel-2); }
+.ln.hi.s-load { border-left-color: var(--muted); }
+.ln.hi.s-ready { border-left-color: var(--ready); background: color-mix(in srgb, var(--ready) 16%, var(--panel)); }
+.ln.hi.s-process { border-left-color: var(--process); background: color-mix(in srgb, var(--process) 16%, var(--panel)); }
+.ln.skip { opacity: .45; }
+.kw { color: var(--kw); } .str { color: var(--str); } .num { color: var(--num); } .node { color: var(--node); }
+.fn { color: #d8c6ff; } .fr { color: var(--ready); font-weight: 600; } .fp { color: var(--process); font-weight: 600; }
+
+.vars { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--font-code); font-size: 14px; color: var(--muted); padding: 8px 14px 0; border-top: 1px solid var(--line); margin-top: 6px; }
+.vars b { color: var(--fg); font-weight: 600; }
+
+.out { background: #0b0c11; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; height: 190px; overflow-y: auto; font-family: var(--font-code); font-size: 15px; }
+.out div { white-space: pre; }
+.out .t { color: #555d74; margin-right: 10px; }
+.out .empty { color: var(--muted); font-family: var(--font-body); }
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .engine { grid-template-columns: minmax(0, 1fr); }
+  .controls { justify-content: start; }
+  .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .film { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .film .cell:nth-child(-n+3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .st { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>The game loop: <span class="r">_ready</span> once, <span class="p">_process</span> every frame</h1>
+    <div class="keys"><kbd>Space</kbd> play / pause · <kbd>→</kbd> step · <kbd>R</kbd> restart · <kbd>1</kbd>–<kbd>5</kbd> examples</div>
+  </header>
+
+  <div class="scenarios" id="scenarios"></div>
+  <p class="ask"><strong>Ask</strong><span id="ask"></span></p>
+
+  <section class="engine" aria-label="What the engine is doing">
+    <div class="loop">
+      <div class="st" data-s="load">Load scene<small>make the vars</small></div>
+      <span class="arrow">→</span>
+      <div class="st" data-s="ready">_ready()<small>once</small></div>
+      <span class="arrow">→</span>
+      <div class="forever">
+        <div class="st" data-s="process">_process(delta)<small>run the code</small></div>
+        <span class="arrow">→</span>
+        <div class="st" data-s="draw">Draw<small>update the screen</small></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="play">▶ Play</button>
+      <button class="btn" id="step">Step →</button>
+      <button class="btn" id="restart">↺ Restart</button>
+      <div class="speed" role="group" aria-label="Speed">
+        <button data-speed="line" aria-pressed="true">Line by line</button>
+        <button data-speed="slow" aria-pressed="false">2 frames/s</button>
+        <button data-speed="real" aria-pressed="false">Real: 60/s</button>
+      </div>
+    </div>
+    <p class="status" id="status"></p>
+  </section>
+
+  <div class="main">
+    <div class="col">
+      <div>
+        <p class="panel-title"><span>The game window</span><span id="frameTag">frame 0</span></p>
+        <div class="screen" id="screen"></div>
+      </div>
+      <div>
+        <p class="panel-title"><span>The last six frames · a game is a flip-book</span></p>
+        <div class="film" id="film"></div>
+      </div>
+      <div class="counts">
+        <div class="count r"><div class="n" id="cReady">0</div><div class="k">_ready() ran</div></div>
+        <div class="count p"><div class="n" id="cProc">0</div><div class="k">_process() ran</div></div>
+        <div class="count"><div class="n" id="cTime">0.00</div><div class="k">game time (s)</div></div>
+        <div class="count"><div class="n">0.0167</div><div class="k">delta (s) = 1 ÷ 60</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="code">
+        <div class="file">main.gd</div>
+        <div id="code"></div>
+        <div class="vars" id="vars"></div>
+      </div>
+      <div>
+        <p class="panel-title"><span>Output</span><span id="outCount"></span></p>
+        <div class="out" id="out"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DELTA = 1 / 60;
+  const W = 1000; // world width the square moves across
+
+  // ---- the five examples ----------------------------------------------
+  // Each line: t = text, f = which part ("top" | "ready" | "process"),
+  // head = true for the func line, run(s) = what it does, iff = it's an if.
+  const SCENARIOS = [
+    {
+      name: "Move the square",
+      ask: "How many times does _ready run? How many times does _process run? Count them on the right.",
+      show: "square",
+      init: s => { s.x = undefined; },
+      vars: s => ({ x: s.x }),
+      lines: [
+        { t: "extends Node2D", f: "top" },
+        { t: "" },
+        { t: "var x = 0", f: "top", run: s => { s.x = 0; } },
+        { t: "" },
+        { t: "func _ready():", f: "ready", head: true },
+        { t: '\tprint("Ready!")', f: "ready", run: s => s.print("Ready!") },
+        { t: "" },
+        { t: "func _process(delta):", f: "process", head: true },
+        { t: "\tx += 5", f: "process", run: s => { s.x += 5; } },
+        { t: "\tif x > 1000:", f: "process", iff: true, run: s => s.x > 1000 },
+        { t: "\t\tx = 0", f: "process", d: 2, run: s => { s.x = 0; } },
+        { t: "\t$Square.position.x = x", f: "process", run: s => { s.sq = s.x; } },
+      ],
+    },
+    {
+      name: "Move it in _ready",
+      ask: "The same move, but inside _ready. Predict: will the square keep moving?",
+      show: "square",
+      init: s => { s.x = undefined; },
+      vars: s => ({ x: s.x }),
+      lines: [
+        { t: "extends Node2D", f: "top" },
+        { t: "" },
+        { t: "var x = 0", f: "top", run: s => { s.x = 0; } },
+        { t: "" },
+        { t: "func _ready():", f: "ready", head: true },
+        { t: '\tprint("Ready!")', f: "ready", run: s => s.print("Ready!") },
+        { t: "\tx += 300", f: "ready", run: s => { s.x += 300; } },
+        { t: "\t$Square.position.x = x", f: "ready", run: s => { s.sq = s.x; } },
+        { t: "" },
+        { t: "func _process(delta):", f: "process", head: true },
+        { t: "\tpass", f: "process", run: () => {} },
+      ],
+    },
+    {
+      name: "print every frame",
+      ask: "Switch to real speed. What happens to the Output? Why is print in _process a bad idea?",
+      show: "square",
+      init: s => { s.frames = undefined; },
+      vars: s => ({ frames: s.frames }),
+      lines: [
+        { t: "extends Node2D", f: "top" },
+        { t: "" },
+        { t: "var frames = 0", f: "top", run: s => { s.frames = 0; } },
+        { t: "" },
+        { t: "func _ready():", f: "ready", head: true },
+        { t: '\tprint("Ready!")', f: "ready", run: s => s.print("Ready!") },
+        { t: "" },
+        { t: "func _process(delta):", f: "process", head: true },
+        { t: "\tframes += 1", f: "process", run: s => { s.frames += 1; } },
+        { t: "\tprint(frames)", f: "process", run: s => s.print(String(s.frames)) },
+      ],
+    },
+    {
+      name: "var in the wrong place",
+      ask: "x is made inside _process. Why does the square get stuck? (Think of count in Assignment & Scope.)",
+      show: "square",
+      init: s => { s.x = undefined; },
+      vars: s => ({ x: s.x === undefined ? "— (only exists inside _process)" : s.x }),
+      lines: [
+        { t: "extends Node2D", f: "top" },
+        { t: "" },
+        { t: "func _ready():", f: "ready", head: true },
+        { t: '\tprint("Ready!")', f: "ready", run: s => s.print("Ready!") },
+        { t: "" },
+        { t: "func _process(delta):", f: "process", head: true },
+        { t: "\tvar x = 0", f: "process", run: s => { s.x = 0; } },
+        { t: "\tx += 5", f: "process", run: s => { s.x += 5; } },
+        { t: "\t$Square.position.x = x", f: "process", run: s => { s.sq = s.x; } },
+      ],
+      endFrame: s => { s.x = undefined; }, // local variable is thrown away
+    },
+    {
+      name: "Countdown clock",
+      ask: "This is step 4 of Whack-a-mole. Each frame takes delta off the time. How many frames in 10 seconds?",
+      show: "clock",
+      init: s => { s.time_left = undefined; },
+      vars: s => ({ time_left: s.time_left === undefined ? undefined : s.time_left.toFixed(4) }),
+      lines: [
+        { t: "extends Node2D", f: "top" },
+        { t: "" },
+        { t: "var time_left = 10.0", f: "top", run: s => { s.time_left = 10; } },
+        { t: "" },
+        { t: "func _ready():", f: "ready", head: true },
+        { t: '\tprint("Go!")', f: "ready", run: s => s.print("Go!") },
+        { t: "" },
+        { t: "func _process(delta):", f: "process", head: true },
+        { t: "\ttime_left -= delta", f: "process", run: s => { s.time_left -= DELTA; } },
+        { t: "\tif time_left < 0:", f: "process", iff: true, run: s => s.time_left < 0 },
+        { t: "\t\ttime_left = 0", f: "process", d: 2, run: s => { s.time_left = 0; } },
+        { t: '\t$TimeLabel.text = "Time: " + str(int(time_left))', f: "process",
+          run: s => { s.label = "Time: " + Math.trunc(s.time_left); } },
+      ],
+    },
+  ];
+  SCENARIOS.forEach(sc => sc.lines.forEach((l, i) => {
+    l.i = i;
+    if (l.d === undefined) l.d = l.t.startsWith("\t") ? 1 : 0;
+  }));
+
+  // ---- syntax colouring ------------------------------------------------
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const TOK = /("[^"]*")|\b(extends|func|var|if|pass)\b|(\$[A-Za-z]+)|\b(_ready)\b|\b(_process)\b|\b(print|str|int)\b|\b(\d+(?:\.\d+)?)\b/g;
+  function colour(t) {
+    let out = "", last = 0, m;
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(t))) {
+      out += esc(t.slice(last, m.index));
+      const cls = m[1] ? "str" : m[2] ? "kw" : m[3] ? "node" : m[4] ? "fr" : m[5] ? "fp" : m[6] ? "fn" : "num";
+      out += `<span class="${cls}">${esc(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(t.slice(last));
+  }
+
+  // ---- state -----------------------------------------------------------
+  const $ = id => document.getElementById(id);
+  let sc, s, it, pending, playing = false, speed = "line", timer = null, raf = null;
+  let outLines = 0, film = [];
+
+  function newState() {
+    const st = { readyCount: 0, procCount: 0, frame: 0, sq: undefined, label: undefined, drawn: null, skip: new Set() };
+    st.print = msg => log(msg, st);
+    sc.init(st);
+    return st;
+  }
+
+  // The engine, written as a generator. It yields "the next thing about to happen".
+  function* block(lines, stage) {
+    let k = 0;
+    while (k < lines.length) {
+      const L = lines[k];
+      yield { stage, line: L.i };
+      const r = L.run ? L.run(s) : undefined;
+      if (L.iff && !r) {
+        k++;
+        while (k < lines.length && lines[k].d > L.d) { s.skip.add(lines[k].i); k++; }
+        continue;
+      }
+      k++;
+    }
+  }
+  function* engine() {
+    const L = sc.lines;
+    for (const l of L.filter(l => l.f === "top" && l.run)) { yield { stage: "load", line: l.i }; l.run(s); }
+    const rh = L.find(l => l.f === "ready" && l.head);
+    yield { stage: "ready", line: rh.i };
+    s.readyCount++;
+    yield* block(L.filter(l => l.f === "ready" && !l.head && l.t), "ready");
+    const ph = L.find(l => l.f === "process" && l.head);
+    const body = L.filter(l => l.f === "process" && !l.head && l.t);
+    while (true) {
+      s.frame++; s.skip = new Set();
+      yield { stage: "process", line: ph.i };
+      s.procCount++;
+      yield* block(body, "process");
+      if (sc.endFrame) sc.endFrame(s);
+      yield { stage: "draw", line: null };
+      draw();
+    }
+  }
+
+  // ---- stepping --------------------------------------------------------
+  function stepOne() { pending = it.next().value; }
+  function stepFrame() {
+    let guard = 0, wasDraw;
+    do { wasDraw = pending.stage === "draw"; stepOne(); } while (!wasDraw && ++guard < 500);
+  }
+
+  function draw() {
+    s.drawn = { sq: s.sq, label: s.label, frame: s.frame };
+    film.push(s.drawn);
+    if (film.length > 6) film.shift();
+    if (speed !== "real") {
+      const scr = $("screen");
+      scr.classList.add("flash");
+      setTimeout(() => scr.classList.remove("flash"), 160);
+    }
+  }
+
+  // ---- rendering -------------------------------------------------------
+  const STATUS = {
+    load: () => "Godot loads the scene. The member variables at the top of the script are made first.",
+    ready: () => "_ready() runs once, when the scene has loaded. It never runs again.",
+    process: () => `Frame ${s.frame}: _process() runs, top to bottom, one line at a time.`,
+    draw: () => `Frame ${s.frame}: _process() is finished, so Godot draws the screen. Then straight back to _process().`,
+  };
+
+  function scene(d, mini) {
+    if (!d) return mini ? "" : `<div class="grid"></div><div class="nothing">Nothing drawn yet. The screen updates after each _process().</div>`;
+    let h = `<div class="grid"></div>`;
+    if (sc.show === "square") {
+      const x = d.sq === undefined ? 0 : d.sq;
+      h += `<div class="sq" style="left:${(Math.min(x, W) / W) * 92}%"></div>`;
+      if (!mini) h += `<div class="xread">$Square.position.x = ${x}</div>`;
+    } else {
+      h += `<div class="timelabel">${d.label === undefined ? "Time: 10" : esc(d.label)}</div>`;
+    }
+    return h;
+  }
+
+  function renderCode() {
+    $("code").innerHTML = sc.lines.map(l =>
+      `<div class="ln" data-i="${l.i}"><span class="no">${l.i + 1}</span><span>${colour(l.t) || " "}</span></div>`).join("");
+  }
+
+  function render() {
+    const p = pending;
+    document.querySelectorAll(".st").forEach(el => el.classList.toggle("on", el.dataset.s === p.stage));
+    document.querySelectorAll(".ln").forEach(el => {
+      const i = +el.dataset.i;
+      el.className = "ln" + (p.line === i ? " hi s-" + p.stage : "") + (s.skip.has(i) && p.stage !== "load" ? " skip" : "");
+    });
+    $("status").textContent = STATUS[p.stage]();
+    $("screen").innerHTML = scene(s.drawn, false);
+    $("frameTag").textContent = "frame " + (s.drawn ? s.drawn.frame : 0);
+    const cells = [];
+    for (let k = 0; k < 6; k++) {
+      const d = film[film.length - 6 + k];
+      cells.push(`<div class="cell">${d ? scene(d, true) + `<span>${d.frame}</span>` : ""}</div>`);
+    }
+    $("film").innerHTML = cells.join("");
+    $("cReady").textContent = s.readyCount;
+    $("cProc").textContent = s.procCount;
+    $("cTime").textContent = (s.procCount * DELTA).toFixed(2);
+    const v = sc.vars(s);
+    $("vars").innerHTML = Object.entries(v).map(([k, val]) =>
+      `<span>${k} = <b>${val === undefined ? "— (not made yet)" : esc(String(val))}</b></span>`).join("");
+  }
+
+  function log(msg, st) {
+    const out = $("out");
+    if (outLines === 0) out.innerHTML = "";
+    const div = document.createElement("div");
+    div.innerHTML = `<span class="t">${st.frame === 0 ? "ready" : "frame " + st.frame}</span>${esc(msg)}`;
+    out.appendChild(div);
+    outLines++;
+    while (out.childElementCount > 300) out.firstChild.remove();
+    out.scrollTop = out.scrollHeight;
+    $("outCount").textContent = outLines + " line" + (outLines === 1 ? "" : "s");
+  }
+
+  // ---- control ---------------------------------------------------------
+  function stop() {
+    clearInterval(timer); timer = null;
+    cancelAnimationFrame(raf); raf = null;
+  }
+  function start() {
+    stop();
+    if (!playing) return;
+    if (speed === "line") timer = setInterval(() => { stepOne(); render(); }, 650);
+    else if (speed === "slow") timer = setInterval(() => { stepFrame(); render(); }, 500);
+    else {
+      const loop = () => { stepFrame(); render(); raf = requestAnimationFrame(loop); };
+      raf = requestAnimationFrame(loop);
+    }
+  }
+  function setPlaying(p) {
+    playing = p;
+    $("play").textContent = p ? "❚❚ Pause" : "▶ Play";
+    start();
+  }
+  function restart() {
+    s = newState(); it = engine(); pending = it.next().value;
+    outLines = 0; film = [];
+    $("out").innerHTML = `<div class="empty">Nothing printed yet.</div>`;
+    $("outCount").textContent = "";
+    render();
+  }
+  function choose(n) {
+    sc = SCENARIOS[n];
+    document.querySelectorAll(".scn").forEach((b, k) => b.setAttribute("aria-pressed", k === n));
+    $("ask").textContent = sc.ask;
+    renderCode();
+    setPlaying(false);
+    restart();
+  }
+  function setSpeed(sp) {
+    speed = sp;
+    document.querySelectorAll(".speed button").forEach(b => b.setAttribute("aria-pressed", b.dataset.speed === sp));
+    start();
+  }
+
+  $("scenarios").innerHTML = SCENARIOS.map((x, k) =>
+    `<button class="scn" aria-pressed="false" data-n="${k}"><b>${k + 1}</b>${esc(x.name)}</button>`).join("");
+  $("scenarios").addEventListener("click", e => { const b = e.target.closest(".scn"); if (b) choose(+b.dataset.n); });
+  $("play").addEventListener("click", () => setPlaying(!playing));
+  $("step").addEventListener("click", () => { setPlaying(false); speed === "line" ? stepOne() : stepFrame(); render(); });
+  $("restart").addEventListener("click", () => { restart(); start(); });
+  document.querySelectorAll(".speed button").forEach(b => b.addEventListener("click", () => setSpeed(b.dataset.speed)));
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("input, textarea")) return;
+    if (e.code === "Space") { e.preventDefault(); setPlaying(!playing); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); $("step").click(); }
+    else if (e.key === "r" || e.key === "R") $("restart").click();
+    else if (/^[1-5]$/.test(e.key)) choose(+e.key - 1);
+  });
+
+  choose(0);
+})();
+</script>
+</body>
+</html>

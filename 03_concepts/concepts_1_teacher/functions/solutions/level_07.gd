@@ -1,7 +1,5 @@
 extends Robot
 
-var level = 7
-
 
 func run():
 	step_up()

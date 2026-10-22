@@ -28,7 +28,7 @@ offset_right = 1152.0
 offset_bottom = 110.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.5)
 theme_override_font_sizes/font_size = 18
-text = "Each level is its own script: functions/level_XX/level_XX_robot.gd.  Open it and press F6, or pick one here.  ESC goes back."
+text = "Pick a level. Your code is always in my_robot.gd.   ✓ done   ·   yellow = where you are   ·   ESC goes back."
 horizontal_alignment = 1
 vertical_alignment = 1
 

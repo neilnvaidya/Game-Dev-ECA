@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://puppet/my_puppet.gd" id="1_puppet"]
+[ext_resource type="Script" path="res://puppet/function_buttons.gd" id="2_buttons"]
+
+[sub_resource type="SystemFont" id="Font_mono"]
+font_names = PackedStringArray("Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace")
+
+[node name="Puppet" type="Node2D"]
+script = ExtResource("1_puppet")
+
+[node name="LeftArm" type="ColorRect" parent="."]
+offset_left = 362.0
+offset_top = 326.0
+offset_right = 388.0
+offset_bottom = 446.0
+pivot_offset = Vector2(13, 6)
+color = Color(0.3, 0.52, 0.85, 1)
+
+[node name="RightArm" type="ColorRect" parent="."]
+offset_left = 512.0
+offset_top = 326.0
+offset_right = 538.0
+offset_bottom = 446.0
+pivot_offset = Vector2(13, 6)
+color = Color(0.3, 0.52, 0.85, 1)
+
+[node name="Body" type="ColorRect" parent="."]
+offset_left = 390.0
+offset_top = 320.0
+offset_right = 510.0
+offset_bottom = 480.0
+pivot_offset = Vector2(60, 80)
+color = Color(0.36, 0.62, 0.95, 1)
+
+[node name="Head" type="ColorRect" parent="."]
+offset_left = 405.0
+offset_top = 230.0
+offset_right = 495.0
+offset_bottom = 320.0
+pivot_offset = Vector2(45, 45)
+color = Color(1, 0.8, 0.6, 1)
+
+[node name="LeftEye" type="ColorRect" parent="Head"]
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 34.0
+offset_bottom = 44.0
+pivot_offset = Vector2(7, 7)
+color = Color(0.12, 0.13, 0.18, 1)
+
+[node name="RightEye" type="ColorRect" parent="Head"]
+offset_left = 56.0
+offset_top = 30.0
+offset_right = 70.0
+offset_bottom = 44.0
+pivot_offset = Vector2(7, 7)
+color = Color(0.12, 0.13, 0.18, 1)
+
+[node name="Mouth" type="ColorRect" parent="Head"]
+offset_left = 30.0
+offset_top = 62.0
+offset_right = 60.0
+offset_bottom = 70.0
+pivot_offset = Vector2(15, 4)
+color = Color(0.85, 0.35, 0.35, 1)
+
+[node name="Hat" type="ColorRect" parent="Head"]
+offset_left = 15.0
+offset_top = -40.0
+offset_right = 75.0
+offset_bottom = 0.0
+pivot_offset = Vector2(30, 20)
+color = Color(0.95, 0.35, 0.45, 1)
+
+[node name="FunctionButtons" type="CanvasLayer" parent="."]
+script = ExtResource("2_buttons")
+
+[node name="Ideas" type="Label" parent="FunctionButtons"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 424.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.4)
+theme_override_font_sizes/font_size = 15
+text = "Ideas:
+  add a Hat inside Head
+  a function that spins the head
+  one that moves the hat
+  one that changes a colour
+  one that hides something"
+
+[node name="Hint" type="Label" parent="FunctionButtons"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -44.0
+offset_right = 600.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+theme_override_font_sizes/font_size = 16
+text = "The script is puppet/my_puppet.gd  -  ESC back to the menu"
+
+[node name="Panel" type="Panel" parent="FunctionButtons"]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -324.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Heading" type="Label" parent="FunctionButtons/Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 284.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_fonts/font = SubResource("Font_mono")
+theme_override_font_sizes/font_size = 20
+text = "your functions"
+
+[node name="Empty" type="Label" parent="FunctionButtons/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 56.0
+offset_right = 284.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 16
+text = "Write a function in my_puppet.gd. It appears here as a button."
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="FunctionButtons/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 52.0
+offset_right = -12.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="FunctionButtons/Panel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="StartAgain" type="Button" parent="FunctionButtons/Panel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -56.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Start again"

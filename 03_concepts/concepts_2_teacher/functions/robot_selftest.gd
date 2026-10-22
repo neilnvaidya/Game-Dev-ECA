@@ -89,7 +89,7 @@ const TEST_MAP := [
 func check_rules() -> void:
 	var if_level := 0
 	for n in range(1, RobotLevels.count() + 1):
-		if RobotLevels.LEVELS[n - 1]["name"].ends_with("· If"):
+		if RobotLevels.LEVELS[n - 1]["name"] == "If":
 			if_level = n
 	if if_level > 0:
 		var results := []

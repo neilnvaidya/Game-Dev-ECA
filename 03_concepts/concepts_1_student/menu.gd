@@ -14,4 +14,8 @@ func _on_assignment_pressed():
 
 
 func _on_functions_pressed():
-	get_tree().change_scene_to_file("res://functions/levels_menu.tscn")
+	get_tree().change_scene_to_file("res://robot.tscn")
+
+
+func _on_puppet_pressed():
+	get_tree().change_scene_to_file("res://puppet/puppet.tscn")

@@ -1,7 +1,5 @@
 extends Robot
 
-var level = 21
-
 
 func run():
 	zig(3)

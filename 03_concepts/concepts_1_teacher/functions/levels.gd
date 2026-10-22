@@ -5,13 +5,22 @@ extends RefCounted
 #  ROBOT LEVELS
 #  Each level has a name, a goal, and a map
 #  (or several maps - one is picked at random).
+#  The first level of each idea also has "idea"
+#  and "example": the code shown on screen (H).
 #  12 columns x 6 rows.
 #   #  wall    .  floor    S  start, facing east
 #   *  star    o  coin     @  start AND star
+#  After changing a map, run make_robot_scene.gd
+#  and robot_selftest.gd (see the notes).
 # ============================================
 
+const COMMANDS := "The robot can:   forward()   forward(3)   turn_left()   turn_right()   paint()   pick_up()   is_wall_ahead()"
+
 const LEVELS: Array[Dictionary] = [
-	{ "name": "1 · Sequence", "goal": "Reach the star.", "map": [
+	{ "name": "Sequence", "goal": "Reach the star.",
+	  "idea": "Sequence",
+	  "example": "func run():\n    forward()\n    forward()\n",
+	  "map": [
 		"############",
 		"#..........#",
 		"#S..*......#",
@@ -19,7 +28,8 @@ const LEVELS: Array[Dictionary] = [
 		"#..........#",
 		"############" ] },
 
-	{ "name": "2 · Sequence (practice)", "goal": "Reach the star.", "map": [
+	{ "name": "Sequence (practice)", "goal": "Reach the star.",
+	  "map": [
 		"############",
 		"#..........#",
 		"#..........#",
@@ -27,7 +37,8 @@ const LEVELS: Array[Dictionary] = [
 		"#..........#",
 		"############" ] },
 
-	{ "name": "3 · Sequence (practice)", "goal": "Reach the star. It's further away.", "map": [
+	{ "name": "Sequence (practice)", "goal": "Reach the star. It's further away.",
+	  "map": [
 		"############",
 		"#S......*..#",
 		"#..........#",
@@ -35,7 +46,10 @@ const LEVELS: Array[Dictionary] = [
 		"#..........#",
 		"############" ] },
 
-	{ "name": "4 · Turning", "goal": "Reach the star. You will need to turn.", "map": [
+	{ "name": "Turning", "goal": "Reach the star. You will need to turn.",
+	  "idea": "Turning",
+	  "example": "func run():\n    forward()\n    turn_right()\n    forward()\n",
+	  "map": [
 		"############",
 		"#S.........#",
 		"#..........#",
@@ -43,7 +57,8 @@ const LEVELS: Array[Dictionary] = [
 		"#..........#",
 		"############" ] },
 
-	{ "name": "5 · Turning (practice)", "goal": "Reach the star. Which way do you turn?", "map": [
+	{ "name": "Turning (practice)", "goal": "Reach the star. Which way do you turn?",
+	  "map": [
 		"############",
 		"#..*.......#",
 		"#..........#",
@@ -51,7 +66,8 @@ const LEVELS: Array[Dictionary] = [
 		"#S.........#",
 		"############" ] },
 
-	{ "name": "6 · Turning (practice)", "goal": "Reach the star. Two turns.", "map": [
+	{ "name": "Turning (practice)", "goal": "Reach the star. Two turns.",
+	  "map": [
 		"############",
 		"#S...#######",
 		"####.#######",
@@ -59,7 +75,10 @@ const LEVELS: Array[Dictionary] = [
 		"############",
 		"############" ] },
 
-	{ "name": "7 · Your own function", "goal": "Climb three steps. Finish step_up(), then use it three times.", "map": [
+	{ "name": "Your own function", "goal": "Climb three steps. Write step_up(), then use it three times.",
+	  "idea": "Your own function",
+	  "example": "func run():\n    turn_around()\n    forward()\n\n\nfunc turn_around():\n    turn_left()\n    turn_left()\n",
+	  "map": [
 		"############",
 		"###.*#######",
 		"##..########",
@@ -67,7 +86,8 @@ const LEVELS: Array[Dictionary] = [
 		"#S##########",
 		"############" ] },
 
-	{ "name": "8 · Your own function (practice)", "goal": "Go down three steps. Write step_down().", "map": [
+	{ "name": "Your own function (practice)", "goal": "Go down three steps. Write step_down().",
+	  "map": [
 		"############",
 		"#S##########",
 		"#..#########",
@@ -75,7 +95,8 @@ const LEVELS: Array[Dictionary] = [
 		"###.*#######",
 		"############" ] },
 
-	{ "name": "9 · Your own function (practice)", "goal": "Three wide steps up. Write your own function.", "map": [
+	{ "name": "Your own function (practice)", "goal": "Three wide steps up. Write your own function.",
+	  "map": [
 		"############",
 		"#####..*####",
 		"###...######",
@@ -83,7 +104,10 @@ const LEVELS: Array[Dictionary] = [
 		"#S##########",
 		"############" ] },
 
-	{ "name": "10 · Painting", "goal": "Paint a letter L, then walk to the star. Put the L in its own function.", "map": [
+	{ "name": "Painting", "goal": "Paint a letter L, then walk to the star. Put the L in its own function.",
+	  "idea": "Painting",
+	  "example": "func run():\n    paint_two()\n\n\nfunc paint_two():\n    paint()\n    forward()\n    paint()\n",
+	  "map": [
 		"############",
 		"#S.........#",
 		"#..........#",
@@ -91,7 +115,8 @@ const LEVELS: Array[Dictionary] = [
 		"#.........*#",
 		"############" ] },
 
-	{ "name": "11 · Painting (practice)", "goal": "Paint a line of 4. Put it in paint_line(). Then reach the star.", "map": [
+	{ "name": "Painting (practice)", "goal": "Paint a line of 4. Put it in paint_line(). Then reach the star.",
+	  "map": [
 		"############",
 		"#S.........#",
 		"#..........#",
@@ -99,7 +124,8 @@ const LEVELS: Array[Dictionary] = [
 		"#.........*#",
 		"############" ] },
 
-	{ "name": "12 · Painting (practice)", "goal": "Paint two lines. Use paint_line() twice. Then reach the star.", "map": [
+	{ "name": "Painting (practice)", "goal": "Paint two lines. Use paint_line() twice. Then reach the star.",
+	  "map": [
 		"############",
 		"#S.........#",
 		"#..........#",
@@ -107,7 +133,10 @@ const LEVELS: Array[Dictionary] = [
 		"#.........*#",
 		"############" ] },
 
-	{ "name": "13 · Arguments", "goal": "Reach the star. forward(5) is one line.", "map": [
+	{ "name": "Arguments", "goal": "Reach the star. forward(5) is one line.",
+	  "idea": "Arguments",
+	  "example": "func run():\n    forward(4)\n    turn_left()\n    forward(2)\n",
+	  "map": [
 		"############",
 		"#S.....#####",
 		"######.#####",
@@ -115,7 +144,8 @@ const LEVELS: Array[Dictionary] = [
 		"############",
 		"############" ] },
 
-	{ "name": "14 · Arguments (practice)", "goal": "Reach the star. Use numbers in forward().", "map": [
+	{ "name": "Arguments (practice)", "goal": "Reach the star. Use numbers in forward().",
+	  "map": [
 		"############",
 		"#####.....*#",
 		"#####.######",
@@ -123,7 +153,8 @@ const LEVELS: Array[Dictionary] = [
 		"#S....######",
 		"############" ] },
 
-	{ "name": "15 · Arguments (practice)", "goal": "Reach the star in as few lines as you can.", "map": [
+	{ "name": "Arguments (practice)", "goal": "Reach the star in as few lines as you can.",
+	  "map": [
 		"############",
 		"#S.........#",
 		"##########.#",
@@ -131,7 +162,10 @@ const LEVELS: Array[Dictionary] = [
 		"####*......#",
 		"############" ] },
 
-	{ "name": "16 · If", "goal": "Sometimes there is a wall. Press SPACE a few times. Ask before you turn.", "maps": [
+	{ "name": "If", "goal": "Sometimes there is a wall. Press SPACE a few times. Ask before you turn.",
+	  "idea": "If",
+	  "example": "func run():\n    forward(2)\n    if is_wall_ahead():\n        turn_right()\n    forward()\n",
+	  "maps": [
 		[ "############",
 		  "############",
 		  "############",
@@ -145,7 +179,8 @@ const LEVELS: Array[Dictionary] = [
 		  "############",
 		  "############" ] ] },
 
-	{ "name": "17 · If (practice)", "goal": "Sometimes there is a wall. This time the star might be down.", "maps": [
+	{ "name": "If (practice)", "goal": "Sometimes there is a wall. This time the star might be down.",
+	  "maps": [
 		[ "############",
 		  "############",
 		  "#S.....*####",
@@ -159,7 +194,8 @@ const LEVELS: Array[Dictionary] = [
 		  "#####*######",
 		  "############" ] ] },
 
-	{ "name": "18 · If (practice)", "goal": "Sometimes there is a wall. Count carefully.", "maps": [
+	{ "name": "If (practice)", "goal": "Sometimes there is a wall. Count carefully.",
+	  "maps": [
 		[ "############",
 		  "############",
 		  "############",
@@ -173,7 +209,10 @@ const LEVELS: Array[Dictionary] = [
 		  "#S..########",
 		  "############" ] ] },
 
-	{ "name": "19 · Parameters", "goal": "Three zigzags: 2 wide, 4 wide, 3 wide. Finish zig(width).", "map": [
+	{ "name": "Parameters", "goal": "Three zigzags: 2 wide, 4 wide, 3 wide. Write zig(width).",
+	  "idea": "Parameters",
+	  "example": "func run():\n    corner(3)\n    corner(2)\n\n\nfunc corner(far):\n    forward(far)\n    turn_right()\n",
+	  "map": [
 		"############",
 		"#S..########",
 		"###.....####",
@@ -181,7 +220,8 @@ const LEVELS: Array[Dictionary] = [
 		"##########*#",
 		"############" ] },
 
-	{ "name": "20 · Parameters (practice)", "goal": "Three steps up: 2 wide, 3 wide, 1 wide. Write up(width).", "map": [
+	{ "name": "Parameters (practice)", "goal": "Three steps up: 2 wide, 3 wide, 1 wide. Write up(width).",
+	  "map": [
 		"############",
 		"#######*####",
 		"######..####",
@@ -189,7 +229,8 @@ const LEVELS: Array[Dictionary] = [
 		"#S..########",
 		"############" ] },
 
-	{ "name": "21 · Parameters (practice)", "goal": "Three zigzags again: 3 wide, 1 wide, 5 wide.", "map": [
+	{ "name": "Parameters (practice)", "goal": "Three zigzags again: 3 wide, 1 wide, 5 wide.",
+	  "map": [
 		"############",
 		"#S...#######",
 		"####..######",
@@ -197,7 +238,10 @@ const LEVELS: Array[Dictionary] = [
 		"##########*#",
 		"############" ] },
 
-	{ "name": "22 · ★ Spiral", "goal": "Walk the spiral to the star. Write leg(length).", "map": [
+	{ "name": "★ Spiral", "goal": "Walk the spiral to the star. Write leg(length).",
+	  "idea": "Bonus - nothing new",
+	  "example": "",
+	  "map": [
 		"############",
 		"#S.........#",
 		"##......*#.#",
@@ -205,7 +249,8 @@ const LEVELS: Array[Dictionary] = [
 		"##.........#",
 		"############" ] },
 
-	{ "name": "23 · ★ Your initial", "goal": "Paint your initial (at least 8 cells), then reach the star.", "map": [
+	{ "name": "★ Your initial", "goal": "Paint your initial (at least 8 cells), then reach the star.",
+	  "map": [
 		"############",
 		"#S....#....#",
 		"#.....#....#",
@@ -213,7 +258,8 @@ const LEVELS: Array[Dictionary] = [
 		"#.....#...*#",
 		"############" ] },
 
-	{ "name": "24 · ★ Comb", "goal": "A coin at the tip of every tooth. Write tooth(), use it five times.", "map": [
+	{ "name": "★ Comb", "goal": "A coin at the tip of every tooth. Write tooth(), use it five times.",
+	  "map": [
 		"############",
 		"##o#o#o#o#o#",
 		"##.#.#.#.#.#",
@@ -233,3 +279,19 @@ static func maps_for(level_number: int) -> Array:
 	if level.has("maps"):
 		return level["maps"]
 	return [level["map"]]
+
+
+# The first level of the idea this level belongs to.
+static func idea_start(level_number: int) -> Dictionary:
+	for n in range(level_number, 0, -1):
+		if LEVELS[n - 1].has("idea"):
+			return LEVELS[n - 1]
+	return {}
+
+
+static func idea_for(level_number: int) -> String:
+	return idea_start(level_number).get("idea", "")
+
+
+static func example_for(level_number: int) -> String:
+	return idea_start(level_number).get("example", "")

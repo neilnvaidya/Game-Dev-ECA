@@ -1,7 +1,5 @@
 extends Robot
 
-var level = 12
-
 
 func run():
 	for width in [3, 1, 5]:

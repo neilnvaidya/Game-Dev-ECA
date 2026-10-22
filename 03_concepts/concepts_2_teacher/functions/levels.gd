@@ -5,13 +5,22 @@ extends RefCounted
 #  ROBOT LEVELS
 #  Each level has a name, a goal, and a map
 #  (or several maps - one is picked at random).
+#  The first level of each idea also has "idea"
+#  and "example": the code shown on screen (H).
 #  12 columns x 6 rows.
 #   #  wall    .  floor    S  start, facing east
 #   *  star    o  coin     @  start AND star
+#  After changing a map, run make_robot_scene.gd
+#  and robot_selftest.gd (see the notes).
 # ============================================
 
+const COMMANDS := "The robot can:   forward(3)   turn_left()   turn_right()   pick_up()   is_wall_ahead()   say(...)   coins_collected()   steps_taken()"
+
 const LEVELS: Array[Dictionary] = [
-	{ "name": "1 · Return values", "goal": "Pick up all four coins, then say how many you have.", "map": [
+	{ "name": "Return values", "goal": "Pick up all four coins, then say how many you have.",
+	  "idea": "Return values",
+	  "example": "func run():\n    forward()\n    pick_up()\n    say(coins_collected())\n",
+	  "map": [
 		"############",
 		"############",
 		"#Soooo*#####",
@@ -19,7 +28,8 @@ const LEVELS: Array[Dictionary] = [
 		"############",
 		"############" ] },
 
-	{ "name": "2 · Return values (practice)", "goal": "Reach the star, then say how many steps you took.", "map": [
+	{ "name": "Return values (practice)", "goal": "Reach the star, then say how many steps you took.",
+	  "map": [
 		"############",
 		"#S.....#####",
 		"######.#####",
@@ -27,7 +37,8 @@ const LEVELS: Array[Dictionary] = [
 		"######*#####",
 		"############" ] },
 
-	{ "name": "3 · Return values (practice)", "goal": "Pick up every coin, then say how many you have.", "map": [
+	{ "name": "Return values (practice)", "goal": "Pick up every coin, then say how many you have.",
+	  "map": [
 		"############",
 		"#Sooo#######",
 		"####o#######",
@@ -35,7 +46,10 @@ const LEVELS: Array[Dictionary] = [
 		"####*#######",
 		"############" ] },
 
-	{ "name": "4 · Your own return", "goal": "Make double(n) give back n * 2. The robot uses it.", "map": [
+	{ "name": "Your own return", "goal": "Make double(n) give back n * 2. The robot uses it.",
+	  "idea": "Your own return",
+	  "example": "func run():\n    forward(triple(2))\n\n\nfunc triple(n):\n    return n * 3\n",
+	  "map": [
 		"############",
 		"#S......####",
 		"#######.####",
@@ -43,7 +57,8 @@ const LEVELS: Array[Dictionary] = [
 		"############",
 		"############" ] },
 
-	{ "name": "5 · Your own return (practice)", "goal": "Write add(a, b) that gives back a + b. Use forward(add(2, 3)).", "map": [
+	{ "name": "Your own return (practice)", "goal": "Write add(a, b) that gives back a + b. Use forward(add(2, 3)).",
+	  "map": [
 		"############",
 		"######*#####",
 		"######.#####",
@@ -51,7 +66,8 @@ const LEVELS: Array[Dictionary] = [
 		"#S.....#####",
 		"############" ] },
 
-	{ "name": "6 · Your own return (practice)", "goal": "Write is_clear() that gives back true when there is no wall. Press SPACE a few times.", "maps": [
+	{ "name": "Your own return (practice)", "goal": "Write is_clear() that gives back true when there is no wall. Press SPACE a few times.",
+	  "maps": [
 		[ "############",
 		  "############",
 		  "#S...*######",
@@ -65,7 +81,10 @@ const LEVELS: Array[Dictionary] = [
 		  "############",
 		  "############" ] ] },
 
-	{ "name": "7 · For loops", "goal": "Eight coins in a row. Use a for loop.", "map": [
+	{ "name": "For loops", "goal": "Eight coins in a row. Use a for loop.",
+	  "idea": "For loops",
+	  "example": "func run():\n    for i in range(3):\n        forward()\n",
+	  "map": [
 		"############",
 		"############",
 		"#Soooooooo*#",
@@ -73,7 +92,8 @@ const LEVELS: Array[Dictionary] = [
 		"############",
 		"############" ] },
 
-	{ "name": "8 · For loops (practice)", "goal": "Four steps up. Use step_up() inside a for loop.", "map": [
+	{ "name": "For loops (practice)", "goal": "Four steps up. Use step_up() inside a for loop.",
+	  "map": [
 		"############",
 		"#####.*#####",
 		"####..######",
@@ -81,7 +101,8 @@ const LEVELS: Array[Dictionary] = [
 		"##..########",
 		"##S#########" ] },
 
-	{ "name": "9 · For loops (practice)", "goal": "Collect every coin around the square and come home.", "map": [
+	{ "name": "For loops (practice)", "goal": "Collect every coin around the square and come home.",
+	  "map": [
 		"....@oooo...",
 		"....o...o...",
 		"....o...o...",
@@ -89,7 +110,10 @@ const LEVELS: Array[Dictionary] = [
 		"....ooooo...",
 		"............" ] },
 
-	{ "name": "10 · Lists", "goal": "Three zigzags: 2, 4 and 3 wide. Loop over the list [2, 4, 3].", "map": [
+	{ "name": "Lists", "goal": "Three zigzags: 2, 4 and 3 wide. Loop over the list [2, 4, 3].",
+	  "idea": "Lists",
+	  "example": "func run():\n    for steps in [1, 2, 3]:\n        forward(steps)\n",
+	  "map": [
 		"############",
 		"#S..########",
 		"###.....####",
@@ -97,7 +121,8 @@ const LEVELS: Array[Dictionary] = [
 		"##########*#",
 		"############" ] },
 
-	{ "name": "11 · Lists (practice)", "goal": "Three steps up: 2, 3 and 1 wide. Use a list.", "map": [
+	{ "name": "Lists (practice)", "goal": "Three steps up: 2, 3 and 1 wide. Use a list.",
+	  "map": [
 		"############",
 		"#######*####",
 		"######..####",
@@ -105,7 +130,8 @@ const LEVELS: Array[Dictionary] = [
 		"#S..########",
 		"############" ] },
 
-	{ "name": "12 · Lists (practice)", "goal": "Three zigzags: 3, 1 and 5 wide. Use a list.", "map": [
+	{ "name": "Lists (practice)", "goal": "Three zigzags: 3, 1 and 5 wide. Use a list.",
+	  "map": [
 		"############",
 		"#S...#######",
 		"####..######",
@@ -113,7 +139,10 @@ const LEVELS: Array[Dictionary] = [
 		"##########*#",
 		"############" ] },
 
-	{ "name": "13 · While loops", "goal": "Walk to the star. You don't know how far away it is.", "maps": [
+	{ "name": "While loops", "goal": "Walk to the star. You don't know how far away it is.",
+	  "idea": "While loops",
+	  "example": "func run():\n    while not is_wall_ahead():\n        forward()\n",
+	  "maps": [
 		[ "############",
 		  "############",
 		  "S...*#######",
@@ -133,7 +162,8 @@ const LEVELS: Array[Dictionary] = [
 		  "############",
 		  "############" ] ] },
 
-	{ "name": "14 · While loops (practice)", "goal": "Walk to the wall, turn left, walk to the wall again.", "maps": [
+	{ "name": "While loops (practice)", "goal": "Walk to the wall, turn left, walk to the wall again.",
+	  "maps": [
 		[ "############",
 		  "####*#######",
 		  "####.#######",
@@ -153,7 +183,8 @@ const LEVELS: Array[Dictionary] = [
 		  "S..#########",
 		  "############" ] ] },
 
-	{ "name": "15 · While loops (practice)", "goal": "Walk to the star, then say how many steps it took.", "maps": [
+	{ "name": "While loops (practice)", "goal": "Walk to the star, then say how many steps it took.",
+	  "maps": [
 		[ "############",
 		  "############",
 		  "############",
@@ -173,7 +204,10 @@ const LEVELS: Array[Dictionary] = [
 		  "############",
 		  "############" ] ] },
 
-	{ "name": "16 · ★ Spiral again", "goal": "The spiral from Concepts 1. Now use a list: [9, 3, 8, 2].", "map": [
+	{ "name": "★ Spiral again", "goal": "The spiral from Concepts 1. Now use a list: [9, 3, 8, 2].",
+	  "idea": "Bonus - nothing new",
+	  "example": "",
+	  "map": [
 		"############",
 		"#S.........#",
 		"##......*#.#",
@@ -181,7 +215,8 @@ const LEVELS: Array[Dictionary] = [
 		"##.........#",
 		"############" ] },
 
-	{ "name": "17 · ★ Comb again", "goal": "The comb from Concepts 1. Now use a for loop.", "map": [
+	{ "name": "★ Comb again", "goal": "The comb from Concepts 1. Now use a for loop.",
+	  "map": [
 		"############",
 		"##o#o#o#o#o#",
 		"##.#.#.#.#.#",
@@ -201,3 +236,19 @@ static func maps_for(level_number: int) -> Array:
 	if level.has("maps"):
 		return level["maps"]
 	return [level["map"]]
+
+
+# The first level of the idea this level belongs to.
+static func idea_start(level_number: int) -> Dictionary:
+	for n in range(level_number, 0, -1):
+		if LEVELS[n - 1].has("idea"):
+			return LEVELS[n - 1]
+	return {}
+
+
+static func idea_for(level_number: int) -> String:
+	return idea_start(level_number).get("idea", "")
+
+
+static func example_for(level_number: int) -> String:
+	return idea_start(level_number).get("example", "")

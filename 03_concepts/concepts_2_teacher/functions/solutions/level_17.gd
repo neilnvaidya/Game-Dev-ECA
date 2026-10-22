@@ -1,7 +1,5 @@
 extends Robot
 
-var level = 17
-
 
 func run():
 	for i in range(5):

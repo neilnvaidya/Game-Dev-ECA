@@ -15,6 +15,7 @@ the card, five minutes, you circulate). Say which part you are in.
 | Variables | a variable has a name and a value | optional | 10 | yes — they change the values |
 | Assignment & Scope | `=` replaces, `+=` updates; a local variable forgets | session 3 | 10 | no — predict-then-press on the projector |
 | Functions (the robot) | call, define, if, arguments, parameters | session 3 onwards | as long as it takes | yes — a puzzle race |
+| Puppet | build with nodes; many small functions | any time after robot level 9 | 30–60 | yes — play time |
 
 ---
 
@@ -25,9 +26,9 @@ the card, five minutes, you circulate). Say which part you are in.
 | `concepts_1_teacher/` | Complete, with the robot solutions. Yours. |
 | `concepts_1_student/` + `.zip` | Same project. Robot levels empty, no solutions. Copy to the lab machines. |
 | `FIRST_STEPS_CARD` | **Print one per student** (session 2). |
-| `FUNCTIONS_CARD` | **Print one per student.** The robot's functions and the 24 levels. |
+| `FUNCTIONS_CARD` | Optional half-page for the robot. Everything on it is also on screen. |
 
-Open it: Godot → Import → the folder. F5 gives the menu. Each scene also runs on its own
+Open it: Godot → Import → the folder. **F5 opens the robot**; ESC gives the menu. Each scene also runs on its own
 with F6 while it is open. **ESC** returns to the menu from any scene. Every key in these
 notes works with or without Shift, so `+` and `=` are the same key.
 
@@ -218,110 +219,96 @@ had to go at the top of the file — this is why."*
 
 ---
 
-## 4. Functions — the robot  *(session 3 onwards)*
+## 4. Functions — the robot  *(session 3 onwards, as long as it takes)*
 
-`functions/`. 24 levels. Each level is its own scene, `level_XX/level_XX.tscn`, with the
-board laid out as real nodes so students can **see the level in the editor and plan
-before they run**. The robot's script is `level_XX_robot.gd`, on the `Robot` node. They
-write inside `run()`, press **F6**, and watch the replay.
+**The whole routine:** open Concepts 1 → double-click **`my_robot.gd`** (top of the
+FileSystem panel) → write inside `run()` → press **F5**. That's it. F5 always opens the
+robot on the level they were last on.
 
-A level file is just code, no comments:
+Everything else is on screen — no card needed:
 
-```gdscript
-extends Robot
+- **The bar** shows the level, the goal, what the robot can do
+  (`forward()  turn_left() …`) and the keys.
+- **The first level of each new idea** opens with a code example (press **H** to show or
+  hide it). It's an example of the idea, not the answer.
+- **N** next level · **P** previous · **L** all levels (✓ = done, yellow = where you are) ·
+  **SPACE** run again · **+ / −** speed · **ESC** menu.
+- When a level is done the bar goes green and says *press N for the next level*.
 
-var level = 1
+**One file for everything.** Their functions stay in `my_robot.gd` from level to level, so
+`step_up()` from level 7 is still there at level 9. Only the lines inside `run()` are
+counted — their own functions are free. Say it: *"A function is a word you only have to
+teach the robot once."*
 
-
-func run():
-	forward()
-```
-
-**Where `forward()` comes from.** `extends Robot` means *"this robot can do everything in
-`robot.gd`"*. `functions/robot.gd` is a short file of plain function definitions —
-`func forward(steps = 1):`, `func turn_left():`, `func is_wall_ahead():` and so on. Open
-it on the projector at level 1 (Ctrl/Cmd-click `Robot` in `extends Robot`): *"Someone
-already wrote these functions. You call them. At level 3 you write your own, the same
-way."* That file is the whole robot vocabulary; the engine behind it is
-`robot_engine.gd`, which they never need.
-
-The first level of each new idea starts with that idea half written in the file (levels 7,
-16, 19). Level 1 starts with one `forward()`. Every other level starts with `pass`.
-The painting levels (10–12, 23) also have `var paint_colour = Color.SKY_BLUE` — a
-variable they can change.
-
-From the menu, Functions opens a chooser page for projecting a level. In class the
-students open the scene from the FileSystem panel, look at it, click the script icon next
-to `Robot`, and write.
-
-The engine runs the program instantly against a model and then replays it slowly.
-There are no loops in Concepts 1 — return values and loops are the robot levels in
-**Concepts 2**.
-
-### Controls in the running scene
-
-| Key | Does |
-|---|---|
-| SPACE / Enter | run again from the start |
-| R | reset without running |
-| `+` / `-` | replay faster / slower |
-| ESC | menu |
-
-### The status bar
-
-Level name and goal on the left. Message on the right: green bar and
-*"Level complete · 9 steps · 4 lines."* on success; red and *"Crashed into a wall after
-7 steps."*; amber and *"Your program never stopped. Check your loop's condition."* for a
-runaway; *"Write your code in run(), then press SPACE."* for an empty `run()`.
-Steps count moves. **Lines** count the non-blank, non-comment lines in `run()` and any
-function the student defined — defining costs lines and calling costs lines, so the
-fewest-lines race rewards a function only when it is really shorter.
-
-Two file guards: writing `_ready()`, `_process()` or `_physics_process()` in the robot
-script shows *"Only write run() and your own functions in this file."*; deleting `run()`
-shows *"I can't find func run():"*.
+`extends Robot` at the top: Cmd-click **Robot** to see `robot.gd` — six short functions,
+`forward`, `turn_left`… *"Someone already wrote these. You call them. Now you write your own."*
 
 ### The levels
 
-Every idea has **one new level and two practice levels**. The practice levels need almost
-the same code with a small change — a different direction, a different distance, a
-different number. The point is that nobody meets an idea only once.
+Each idea has **one new level and two practice levels** with nearly the same code. Teach at
+the new level, then let them do the practice levels alone.
 
-Target for session 3: **everyone through level 18 (If)**. Quick ones keep going on their
-own; the card lists them all. Fewest lines wins each level.
+| Levels | Idea | Say / watch for |
+|---|---|---|
+| 1–3 | Sequence | `forward()` without brackets does nothing |
+| 4–6 | Turning | look at the robot's nose; 5 turns **left**, 6 has two turns |
+| 7–9 | Your own function | *"You just made a new word."* 8 goes **down**, 9 has wide steps |
+| 10–12 | Painting | put the painting in its own function; 12 uses it twice |
+| 13–15 | Arguments | *"the 5 is something you give the function"* |
+| 16–18 | If | two maps, random each run. Show the wrong answer first: a turn without `if` works half the time |
+| 19–21 | Parameters | *"`width` is the name for whatever comes in"* |
+| 22–24 | ★ Bonus | Spiral · Your initial · Comb — nothing new |
 
-| Levels | Idea | Starts with | Watch for / say | Answer shape |
-|---|---|---|---|---|
-| 1–3 | Sequence | 1: one `forward()`. 2–3: `pass` | `forward` without brackets | `forward()` ×3 / ×5 / ×7 |
-| 4–6 | Turning | `pass` | left vs right — look at the robot's nose. 5 turns left; 6 needs two turns | 4: `forward()` ×3, `turn_right()`, `forward()` ×2 |
-| 7–9 | Your own function | 7: `step_up()` half written. 8–9: `pass` | *"You just made a new word. Godot has `forward()`. You have `step_up()`."* 8 goes **down**; 9 has wide steps | `func step_up():` … then call it 3 times |
-| 10–12 | Painting | `pass`, plus `var paint_colour` | the shape is not checked — only the star is. 12 calls `paint_line()` **twice** | `func letter_l():` / `func paint_line():` with `paint()` |
-| 13–15 | Arguments | `pass` | *"the 5 is something you give the function."* | 13: `forward(5)`, `turn_right()`, `forward(2)` |
-| 16–18 | If | 16: `forward(3)` and an empty `if`. 17–18: `pass` | Two maps each, picked at random on SPACE. **Show the wrong answer first:** a turn without the `if` works half the time. *"The only program that always works is one that asks."* 17 turns **right** | `forward(n)`, `if is_wall_ahead():` turn, `forward(n)` |
-| 19–21 | Parameters | 19: `zig(width)` half written. 20–21: `pass` | *"`width` is the name for whatever comes in."* The walls only allow the exact widths | 19: `zig(2) zig(4) zig(3)`; 20: `up(2) up(3) up(1)`; 21: `zig(3) zig(1) zig(5)` |
-| 22–24 | ★ Bonus | `pass` | nothing new — functions and parameters | Spiral 9 lines · Initial (T) · Comb 15 |
-
-The `if` at level 16 is the same shape they use in the Clicker: `if clicks == 10:`.
-
-All 24 answers are in `solutions/level_XX.gd`. `robot_selftest.gd` checks every one on
-every map.
+**Answers:** `concepts_1_teacher/functions/solutions/level_XX.gd`. To demo one, paste it
+into the teacher copy's `my_robot.gd`.
 
 ### What breaks
 
-| What they see | What happened | Fix |
-|---|---|---|
-| `Only write run() and your own functions in this file.` | They typed `_process` or `_ready` | Delete it |
-| `I can't find func run():` | Deleted or renamed `run` | It must be exactly `func run():` |
-| Robot crashes at once | Facing east at the start, wall in the way | Look at the nose. Turn first |
-| Nothing happens, bar says write your program | `run()` still says `pass`, or code is not indented under it | Tab |
-| `Nonexistent function 'foward'` | Spelling | Read the red text: it quotes the name. Compare with `robot.gd` |
-| `Too few arguments for "zig()" call` | Defined `zig(width)` and called `zig()` | Give it a number |
-| An If level works, then doesn't | Hard-coded turn | Ask the robot with `if` |
-| Replay too slow / fast | | `-` / `+`, or set `DEFAULT_STEP_TIME` in `robot_engine.gd` |
+| The bar says | Fix |
+|---|---|
+| `Crashed into a wall after N steps.` | look at the robot's nose; count again |
+| `Finished, but not on the star.` | one more `forward()` |
+| `Nonexistent function 'foward'` (red, in the editor) | spelling |
+| `Only write run() and your own functions in my_robot.gd.` | delete `_ready` / `_process` |
+| `Write your code in run(), then press F5.` | `run()` is empty or still says `pass` |
 
-The `solutions/` folder has a finished `run()` for every level. Paste one over
-`level_XX_robot.gd` to demo. `robot_selftest.gd` proves every solution on every map
-variant headlessly; you never need it in class.
+### For you (not in class)
+
+- Maps and goals live in `functions/levels.gd`. After changing one, run
+  `make_robot_scene.gd` then `robot_selftest.gd` (headless) in the teacher project, and copy
+  `functions/levels.gd` and `robot.tscn` to the student project.
+- Progress is saved per machine in Godot's user folder (`robot.cfg`). Deleting the project
+  folder does **not** reset it; pressing **P** or **L** lets anyone go back.
+
+---
+
+## 5. Puppet  *(play time — build with nodes, write lots of small functions)*
+
+ESC from the robot → **Puppet**, or open `puppet/puppet.tscn` and press **F6**.
+
+**Build (10 minutes):** the scene has a `Body` and a `Head`. Students add more ColorRects
+in the editor: arms, legs, eyes, a hat. **Put the hat inside Head** (drag it onto Head in
+the Scene panel) — then when the head spins, the hat goes with it. *"Children go where
+their parent goes."*
+
+**Play (the rest):** open `puppet/my_puppet.gd`. Every function they write appears as a
+**button** on the right of the screen. Click it, it runs. Start:
+
+```gdscript
+func grow_head():
+	$Head.scale += Vector2(0.1, 0.1)
+```
+
+The ideas list on screen gives them things to try. Every function is the same shape:
+**a node, a dot, a value**: `$Head.rotation += 0.3`, `$Hat.visible = false`,
+`$Body.color = Color.RED`, `position.y -= 40`.
+
+A function that needs a number (`func move(steps):`) shows as a grey button — it can't be
+clicked, but another function can use it: `move(50)`. That's parameters again.
+
+**Start again** puts the puppet back. Nothing to finish, nothing to hand in.
+
+Teacher copy has a finished puppet with ten functions for showing on the projector.
 
 ---
 
@@ -349,5 +336,7 @@ thirty seconds on the projector at the end. That is the reward.
 - [ ] Variables & Types: font and spacing of the right panel at projector distance
 - [ ] Assignment & Scope: every key in the table does what it says; the pulse on change; long names shrink rather than clip
 - [ ] Functions: level 1 replay is readable at default speed; a crash animates and stops; levels 16–18 vary on SPACE; the status bar text fits
-- [ ] Functions: each `level_XX.tscn` looks right in the 2D view; walls read darker than floor
+- [ ] Robot: F5 opens the robot; N / P / L work; the example shows on levels 1, 4, 7, 10, 13, 16, 19
+- [ ] Robot: on a lab machine, edit `my_robot.gd`, F5 — the new code runs
+- [ ] Puppet: a new function in `my_puppet.gd` appears as a button (after F6 again if not straight away)
 - [ ] Every scene at projector size: nothing important under 16 px

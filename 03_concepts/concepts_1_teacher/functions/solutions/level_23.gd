@@ -2,33 +2,26 @@ extends Robot
 
 
 func run():
-	letter_t()
-	turn_left()
+	mountain()
+	mountain()
+
+
+func mountain():
+	step_up()
+	step_up()
+	step_down()
+	step_down()
+
+
+func step_up():
 	turn_left()
 	forward()
-	turn_right()
-	forward(7)
 	turn_right()
 	forward()
 
 
-func letter_t():
-	paint()
-	forward()
-	paint()
-	forward()
-	paint()
-	forward()
-	paint()
-	forward()
-	paint()
+func step_down():
 	turn_right()
-	turn_right()
-	forward(2)
+	forward()
 	turn_left()
 	forward()
-	paint()
-	forward()
-	paint()
-	forward()
-	paint()

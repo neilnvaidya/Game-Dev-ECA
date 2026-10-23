@@ -1,17 +1,18 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b3nisosu675m3"]
 
-[ext_resource type="Script" path="res://menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://cnldassysqayp" path="res://menu.gd" id="1_menu"]
 
-[node name="Menu" type="Control"]
+[node name="Menu" type="Control" unique_id=285533907]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=511601476]
 layout_mode = 0
-offset_left = 0.0
 offset_top = 60.0
 offset_right = 1152.0
 offset_bottom = 130.0
@@ -20,9 +21,8 @@ text = "GDScript Concepts 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Subtitle" type="Label" parent="."]
+[node name="Subtitle" type="Label" parent="." unique_id=112685036]
 layout_mode = 0
-offset_left = 0.0
 offset_top = 130.0
 offset_right = 1152.0
 offset_bottom = 164.0
@@ -32,7 +32,7 @@ text = "Pick a scene.  ESC comes back here."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Buttons" type="VBoxContainer" parent="."]
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=362182623]
 layout_mode = 0
 offset_left = 376.0
 offset_top = 190.0
@@ -40,31 +40,31 @@ offset_right = 776.0
 offset_bottom = 590.0
 theme_override_constants/separation = 12
 
-[node name="FirstSteps" type="Button" parent="Buttons"]
+[node name="FirstSteps" type="Button" parent="Buttons" unique_id=186697960]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "First Steps"
 
-[node name="Variables" type="Button" parent="Buttons"]
+[node name="Variables" type="Button" parent="Buttons" unique_id=127925419]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Variables"
 
-[node name="Assignment" type="Button" parent="Buttons"]
+[node name="Assignment" type="Button" parent="Buttons" unique_id=2067397259]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Assignment & Scope"
 
-[node name="Functions" type="Button" parent="Buttons"]
+[node name="Functions" type="Button" parent="Buttons" unique_id=623609633]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "The robot"
 
-[node name="Puppet" type="Button" parent="Buttons"]
+[node name="Puppet" type="Button" parent="Buttons" unique_id=1914578206]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

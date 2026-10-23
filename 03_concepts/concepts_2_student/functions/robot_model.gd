@@ -137,7 +137,10 @@ func say(text: String) -> void:
 func is_wall_ahead() -> bool:
 	if overflow:
 		return true
-	return is_blocked(cell + DIRECTIONS[facing])
+	var answer := is_blocked(cell + DIRECTIONS[facing])
+	if can_act():
+		record({ "type": "ask", "answer": answer })
+	return answer
 
 
 func is_on_coin() -> bool:

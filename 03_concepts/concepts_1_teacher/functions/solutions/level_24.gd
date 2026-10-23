@@ -2,19 +2,26 @@ extends Robot
 
 
 func run():
-	tooth()
-	tooth()
-	tooth()
-	tooth()
-	tooth()
+	valley()
+	valley()
 
 
-func tooth():
-	forward(2)
+func valley():
+	step_down()
+	step_down()
+	step_up()
+	step_up()
+
+
+func step_up():
 	turn_left()
-	forward(3)
-	pick_up()
+	forward()
+	turn_right()
+	forward()
+
+
+func step_down():
+	turn_right()
+	forward()
 	turn_left()
-	turn_left()
-	forward(3)
-	turn_left()
+	forward()

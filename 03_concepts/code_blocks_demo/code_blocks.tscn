@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code_blocks.gd" id="1_script"]
+
+[sub_resource type="SystemFont" id="Font_mono"]
+font_names = PackedStringArray("Menlo", "Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace")
+
+[node name="CodeBlocks" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+code_font = SubResource("Font_mono")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 14.0
+offset_right = 1128.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 30
+text = "Example"
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 772.0
+offset_top = 72.0
+offset_right = 1136.0
+offset_bottom = 668.0
+
+[node name="Heading" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 348.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+text = "What happens"
+
+[node name="Log" type="RichTextLabel" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 50.0
+offset_right = 352.0
+offset_bottom = 584.0
+theme_override_constants/paragraph_separation = 10
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+scroll_following = true
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 680.0
+offset_right = 1128.0
+offset_bottom = 708.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.35)
+theme_override_font_sizes/font_size = 18
+text = "SPACE / →  next step     ←  back     R  restart     B  blocks on/off     1-6  examples"

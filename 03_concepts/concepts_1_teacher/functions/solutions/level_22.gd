@@ -2,13 +2,25 @@ extends Robot
 
 
 func run():
-	leg(9)
-	leg(3)
-	leg(8)
-	leg(2)
-	forward(6)
+	mountain()
 
 
-func leg(length):
-	forward(length)
+func mountain():
+	step_up()
+	step_up()
+	step_down()
+	step_down()
+
+
+func step_up():
+	turn_left()
+	forward()
 	turn_right()
+	forward()
+
+
+func step_down():
+	turn_right()
+	forward()
+	turn_left()
+	forward()

@@ -235,6 +235,11 @@ Everything else is on screen — no card needed:
   **SPACE** run again · **+ / −** speed · **ESC** menu.
 - When a level is done the bar goes green and says *press N for the next level*.
 
+**Levels with several maps** (16–18, 25–27, 29–30) show every map side by side. F5 runs the
+*same* code on all of them at once, and the level only counts when **every** map works
+(✓ on each). A route learned by heart can't pass — they have to ask with `if`. The robot
+shows its answer in a bubble: *Wall? yes* / *Wall? no*.
+
 **One file for everything.** Their functions stay in `my_robot.gd` from level to level, so
 `step_up()` from level 7 is still there at level 9. Only the lines inside `run()` are
 counted — their own functions are free. Say it: *"A function is a word you only have to
@@ -255,9 +260,12 @@ the new level, then let them do the practice levels alone.
 | 7–9 | Your own function | *"You just made a new word."* 8 goes **down**, 9 has wide steps |
 | 10–12 | Painting | put the painting in its own function; 12 uses it twice |
 | 13–15 | Arguments | *"the 5 is something you give the function"* |
-| 16–18 | If | two maps, random each run. Show the wrong answer first: a turn without `if` works half the time |
+| 16–18 | If | two maps side by side. Show the wrong answer first: a turn without `if` passes one map and fails the other |
 | 19–21 | Parameters | *"`width` is the name for whatever comes in"* |
-| 22–24 | ★ Bonus | Spiral · Your initial · Comb — nothing new |
+| 22–24 | Functions using functions | `mountain()` is made of `step_up()` and `step_down()` — functions can use your other functions |
+| 25–27 | If inside a function | `careful_step()`: turn if there's a wall, then step. One function copes with a corner anywhere |
+| 28–30 | Put it all together | functions + numbers + `if` + painting |
+| 31–33 | ★ Bonus | Spiral · Your initial · Comb — nothing new |
 
 **Answers:** `concepts_1_teacher/functions/solutions/level_XX.gd`. To demo one, paste it
 into the teacher copy's `my_robot.gd`.
@@ -279,6 +287,17 @@ into the teacher copy's `my_robot.gd`.
   `functions/levels.gd` and `robot.tscn` to the student project.
 - Progress is saved per machine in Godot's user folder (`robot.cfg`). Deleting the project
   folder does **not** reset it; pressing **P** or **L** lets anyone go back.
+
+---
+
+### Teaching blocks and flow: the Code Blocks Demo
+
+`03_concepts/code_blocks_demo/` is a separate project, **for the projector only** (not
+copied to students). It draws code as coloured boxes — each function a box, each `if` a box
+inside it — and steps through the order the lines run. SPACE / → steps, ← goes back,
+B turns the colours off, 1–6 pick an example. Suggested use: 1 → 2 when you teach making
+functions (level 7), 3 → 4 → 6 for `if` (level 16), 5 for `if` inside a function (level 25).
+See its `README.md`.
 
 ---
 

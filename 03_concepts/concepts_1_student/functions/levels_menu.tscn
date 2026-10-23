@@ -1,17 +1,18 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cvsp02qtsf1m7"]
 
-[ext_resource type="Script" path="res://functions/levels_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://5l04y68glj43" path="res://functions/levels_menu.gd" id="1_menu"]
 
-[node name="LevelsMenu" type="Control"]
+[node name="LevelsMenu" type="Control" unique_id=1748067434]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=775067264]
 layout_mode = 0
-offset_left = 0.0
 offset_top = 30.0
 offset_right = 1152.0
 offset_bottom = 80.0
@@ -20,9 +21,8 @@ text = "Functions"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Subtitle" type="Label" parent="."]
+[node name="Subtitle" type="Label" parent="." unique_id=1885388934]
 layout_mode = 0
-offset_left = 0.0
 offset_top = 80.0
 offset_right = 1152.0
 offset_bottom = 110.0
@@ -32,7 +32,7 @@ text = "Pick a level. Your code is always in my_robot.gd.   ✓ done   ·   yell
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Buttons" type="GridContainer" parent="."]
+[node name="Buttons" type="GridContainer" parent="." unique_id=597683768]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 124.0
